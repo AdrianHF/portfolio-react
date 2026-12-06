@@ -1,0 +1,135 @@
+.wip-page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  box-sizing: border-box;
+  background-color: #fcf8ee;
+  background-image: radial-gradient(#d6cbb8 1px, transparent 1px);
+  background-size: 26px 26px;
+  color: #0a0908;
+  font-family: "Oswald", sans-serif;
+}
+
+.wip-content {
+  width: 100%;
+  max-width: 580px;
+}
+
+.wip-card {
+  padding: 2.25rem 2.5rem;
+  background-color: #ffffff;
+  border: 1.5px dashed #c6ac8f;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.wip-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  border-bottom: 1px solid #eae0d5;
+  padding-bottom: 1.25rem;
+}
+
+.wip-eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: #8c7a62;
+  font-weight: 500;
+}
+
+.wip-title-group h1 {
+  margin: 0.2rem 0 0;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 4.25rem;
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  font-weight: 400;
+  color: #0a0908;
+}
+
+.wip-sad-icon {
+  width: 58px;
+  height: 58px;
+  color: #c6ac8f;
+  flex-shrink: 0;
+}
+
+.wip-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.wip-lead {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: #0a0908;
+}
+
+.wip-sub {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 300;
+  color: #5e503f;
+  line-height: 1.5;
+}
+
+.wip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}
+
+.wip-btn {
+  padding: 0.5rem 1.1rem;
+  border: 1px solid #d6cbb8;
+  border-radius: 6px;
+  background-color: #fcf8ee;
+  color: #0a0908;
+  text-decoration: none;
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.wip-btn:hover {
+  border-color: #0a0908;
+  background-color: #f1e3ba;
+}
+
+.wip-btn--primary {
+  background-color: #0a0908;
+  border-color: #0a0908;
+  color: #fcf8ee;
+}
+
+.wip-btn--primary:hover {
+  background-color: #5e503f;
+  border-color: #5e503f;
+  color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .wip-card {
+    padding: 1.5rem;
+  }
+
+  .wip-title-group h1 {
+    font-size: 3.25rem;
+  }
+
+  .wip-sad-icon {
+    width: 44px;
+    height: 44px;
+  }
+}

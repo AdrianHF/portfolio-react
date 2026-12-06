@@ -1,0 +1,67 @@
+.home-btn {
+  position: fixed;
+  top: 1.5rem;
+  left: 1.75rem;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.85rem 0.45rem 0.7rem;
+  background-color: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(10, 9, 8, 0.2);
+  border-radius: 6px;
+  color: #0a0908;
+  text-decoration: none;
+  font-family: "Oswald", sans-serif;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.home-btn:hover {
+  background-color: #ffffff;
+  border-color: #0a0908;
+  transform: translateY(-1px);
+}
+
+.home-btn-tree {
+  width: 62px;
+  height: 52px;
+  display: block;
+  flex-shrink: 0;
+  color: #0a0908;
+}
+
+.home-btn-divider {
+  width: 1px;
+  height: 32px;
+  background-color: rgba(10, 9, 8, 0.2);
+}
+
+
+.home-btn-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1;
+}
+
+.home-btn-arrow {
+  display: inline-block;
+  transition: transform 0.18s ease;
+}
+
+.home-btn:hover .home-btn-arrow {
+  transform: translateX(-2px);
+}
+
+@media (max-width: 760px) {
+  .home-btn {
+    top: 1rem;
+    left: 1rem;
+    padding: 0.4rem 0.7rem 0.4rem 0.6rem;
+  }
+}

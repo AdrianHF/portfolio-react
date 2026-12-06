@@ -1,0 +1,185 @@
+.tree-canvas {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #fcf8ee;
+  background-image: radial-gradient(#d6cbb8 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.tree-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- Ramas --- */
+.tree-line {
+  stroke: #0a0908;
+  stroke-width: 0.9;
+  opacity: 0.8;
+}
+
+/* --- Nodo raíz y pulso punteado --- */
+.root-pulse {
+  fill: none;
+  stroke: #5e503f;
+  stroke-width: 1.3;
+  stroke-dasharray: 2.5 2.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rootPulse 2.4s ease-out infinite;
+}
+
+@keyframes rootPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.root-hint {
+  font-family: "Oswald", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  fill: #5e503f;
+  user-select: none;
+}
+
+/* --- Nodos activos vs WIP --- */
+.node-circle {
+  transition: r 0.22s ease, fill 0.18s ease, stroke 0.18s ease;
+}
+
+.node-circle--active {
+  fill: #fcf8ee;
+  stroke: #0a0908;
+  stroke-width: 1.2;
+}
+
+.node-group:hover .node-circle--active {
+  fill: #f1e3ba;
+}
+
+.node-circle--wip {
+  fill: #fcf8ee;
+  stroke: #8c7a62;
+  stroke-width: 1.6;
+  stroke-dasharray: 3.5 2.5;
+}
+
+.node-group:hover .node-circle--wip {
+  stroke: #0a0908;
+  fill: #f5efe1;
+}
+
+/* Ícono de Under Construction con jerarquía visual más suave */
+.wip-icon {
+  fill: #5e503f;
+  opacity: 0.55;
+  transition: opacity 0.18s ease, fill 0.18s ease;
+}
+
+.node-group:hover .wip-icon {
+  fill: #0a0908;
+  opacity: 0.9;
+}
+
+/* --- Ficha técnica flotante (esquina inferior derecha) --- */
+.node-inspector {
+  position: fixed;
+  bottom: 1.75rem;
+  right: 2.25rem;
+  z-index: 10;
+  padding: 0.2rem 0 0.2rem 0.9rem;
+  border-left: 1px solid #0a0908;
+  font-family: "Oswald", sans-serif;
+  user-select: none;
+  pointer-events: none;
+  animation: inspectorIn 0.16s ease;
+}
+
+.inspector-eyebrow {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: #5e503f;
+}
+
+.inspector-title {
+  margin: 0.1rem 0 0.15rem;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.65rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  font-weight: 400;
+  color: #0a0908;
+}
+
+.inspector-meta {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: #22333b;
+}
+
+@keyframes inspectorIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .node-inspector {
+    display: none;
+  }
+}
+/* --- Colofón técnico (esquina inferior izquierda, solo lectura) --- */
+.tree-colophon {
+  position: fixed;
+  bottom: 1.75rem;
+  left: 2.25rem;
+  z-index: 10;
+  padding: 0.15rem 0 0.15rem 0.75rem;
+  border-left: 1px solid #ad8d68;
+  font-family: "Oswald", sans-serif;
+  user-select: none;
+  pointer-events: none;
+}
+
+.colophon-eyebrow {
+  margin: 0;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  color: #000000;
+}
+
+.colophon-meta {
+  margin: 0.1rem 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: #534b41;
+}
+
+.colophon-sep {
+  color: #c6ac8f;
+  margin: 0 0.25rem;
+}
+
+@media (max-width: 760px) {
+  .tree-colophon {
+    bottom: 1rem;
+    left: 1.25rem;
+  }
+}

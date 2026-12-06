@@ -1,0 +1,90 @@
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #fcf8ee;
+  overflow: hidden;
+}
+
+.cvFont {
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+.bold-text {
+  font-family: "Oswald", sans-serif;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.clickable:hover line {
+  stroke: #fcf8ee;
+  transition: stroke 3s;
+}
+
+.clickable:hover text {
+  fill: #fcf8ee;
+  transition: fill 3s;
+}
+
+.clickable:hover .text-box {
+  font-family: "Oswald", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-size: 10px;
+  color: black;
+  opacity: 1;
+  transition: opacity 3s;
+}
+
+.text-box {
+  font-size: 10px;
+  overflow-wrap: break-word;
+  text-align: justify;
+  font-family: "Oswald", sans-serif;
+  font-weight: 350;
+  font-style: normal;
+  opacity: 0;
+}
+
+.oswald-text {
+  font-family: "Oswald", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 350;
+  font-style: normal;
+}
+
+.circle-hover {
+  fill: #fcf8ee;
+  transition: r 0.2s ease, fill 0.2s ease;
+}
+
+/* Reemplaza todos los mouseover/mouseout de JS */
+.node-group:hover .circle-hover {
+  fill: #f1e3ba;
+}
+
+.black-circle {
+  fill: #fcf8ee;
+}
+
+.black-circle:hover {
+  fill: black;
+}
+
+#wholePageSvg.first-visit .circle-hover {
+  fill: #c4bdab;
+}

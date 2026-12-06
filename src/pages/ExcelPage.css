@@ -1,0 +1,193 @@
+.excel-page {
+  width: 100%;
+  height: 100vh;
+  overflow-y: auto;
+  background-color: #f4f8f5;
+  color: #112218;
+  font-family: "Oswald", sans-serif;
+  box-sizing: border-box;
+}
+
+.excel-content {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 5.5rem 2rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* --- Header --- */
+.excel-header {
+  text-align: center;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #d4e2d9;
+}
+
+.excel-eyebrow {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  color: #107c41;
+  font-weight: 500;
+}
+
+.excel-header h1 {
+  margin: 0.3rem 0 0.5rem;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 3.1rem;
+  letter-spacing: 0.05em;
+  font-weight: 400;
+  color: #112218;
+}
+
+.excel-subtitle {
+  margin: 0 auto;
+  max-width: 640px;
+  font-size: 1rem;
+  font-weight: 300;
+  color: #4b6355;
+  line-height: 1.55;
+}
+
+/* --- Selector de libros --- */
+.excel-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.excel-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #d4e2d9;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #112218;
+  font-family: "Oswald", sans-serif;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.excel-tab:hover {
+  border-color: #107c41;
+}
+
+.excel-tab.is-active {
+  border-color: #112218;
+  background-color: #112218;
+  color: #ffffff;
+}
+
+.excel-tab-step {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.15rem;
+  color: #21a366;
+  line-height: 1;
+}
+
+/* --- Tarjeta principal --- */
+.excel-card {
+  padding: 1.75rem 2rem;
+  border: 1px solid #d4e2d9;
+  border-top: 3px solid #107c41;
+  border-radius: 10px;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.excel-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid #e6efe9;
+  padding-bottom: 1rem;
+}
+
+.excel-title-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.excel-step {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 2.2rem;
+  color: #21a366;
+  line-height: 1;
+}
+
+.excel-category {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: #4b6355;
+}
+
+.excel-title-group h2 {
+  margin: 0.1rem 0 0;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: #112218;
+}
+
+.excel-action-link {
+  padding: 0.45rem 0.95rem;
+  border: 1px solid #107c41;
+  border-radius: 6px;
+  background-color: #f4f8f5;
+  color: #112218;
+  text-decoration: none;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.excel-action-link:hover {
+  background-color: #107c41;
+  color: #ffffff;
+}
+
+.excel-description {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: #2c4034;
+}
+
+/* --- Contenedor del Iframe --- */
+.excel-embed-box {
+  width: 100%;
+  height: 620px;
+  border: 1px solid #d4e2d9;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #f4f8f5;
+}
+
+/* --- Responsivo --- */
+@media (max-width: 760px) {
+  .excel-content {
+    padding: 5rem 1rem 3rem;
+  }
+
+  .excel-card {
+    padding: 1.25rem;
+  }
+
+  .excel-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .excel-embed-box {
+    height: 480px;
+  }
+}

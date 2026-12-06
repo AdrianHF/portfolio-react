@@ -1,0 +1,377 @@
+.ship-page {
+  width: 100%;
+  height: 100vh;
+  overflow-y: auto;
+  background-color: #f4f7f9;
+  color: #10202b;
+  font-family: "Oswald", sans-serif;
+  box-sizing: border-box;
+}
+
+.ship-content {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 5.5rem 2rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* --- Header --- */
+.ship-header {
+  text-align: center;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #d5e0e8;
+}
+
+.ship-eyebrow {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  color: #356477;
+  font-weight: 500;
+}
+
+.ship-header h1 {
+  margin: 0.3rem 0 0.55rem;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 3.1rem;
+  letter-spacing: 0.05em;
+  font-weight: 400;
+  color: #10202b;
+}
+
+.ship-subtitle {
+  margin: 0 auto;
+  max-width: 680px;
+  font-size: 1rem;
+  font-weight: 300;
+  color: #4a6170;
+  line-height: 1.55;
+}
+
+/* --- Tarjetas principales (mismo hueso, personalidad naval/editorial) --- */
+.ship-card {
+  padding: 1.75rem 2rem;
+  border: 1px solid #d5e0e8;
+  border-left: 3px solid #356477;
+  border-radius: 10px;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid #e6edf2;
+  padding-bottom: 0.9rem;
+}
+
+.section-title-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.section-step {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 2.1rem;
+  color: #82aec0;
+  line-height: 1;
+}
+
+.section-title-group h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: #10202b;
+}
+
+.section-meta {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: #526b7a;
+}
+
+.ship-text {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: #243845;
+}
+
+.ship-text code {
+  padding: 0.1rem 0.38rem;
+  border-radius: 4px;
+  background-color: #edf3f7;
+  border: 1px solid #d5e0e8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.84em;
+  color: #10202b;
+}
+
+.inline-link {
+  color: #c83e37;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.inline-link:hover {
+  color: #356477;
+}
+
+/* --- Botones --- */
+.ship-btn {
+  padding: 0.45rem 0.95rem;
+  border: 1px solid #356477;
+  border-radius: 6px;
+  background-color: #f4f7f9;
+  color: #10202b;
+  font-family: "Oswald", sans-serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ship-btn:hover {
+  background-color: #356477;
+  color: #ffffff;
+}
+
+/* --- Pestañas y Tablas de Datasets --- */
+.dataset-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.dataset-tabs {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid #d5e0e8;
+  border-radius: 8px;
+  background-color: #f4f7f9;
+  color: #10202b;
+  font-family: "Oswald", sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.tab-btn:hover {
+  border-color: #356477;
+  background-color: #e6eff5;
+}
+
+.tab-btn.is-active {
+  border-color: #10202b;
+  background-color: #10202b;
+  color: #ffffff;
+}
+
+.tab-count {
+  font-size: 0.75rem;
+  font-weight: 300;
+  color: #526b7a;
+}
+
+.tab-btn.is-active .tab-count {
+  color: #82aec0;
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #d5e0e8;
+  border-radius: 8px;
+}
+
+.ship-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.ship-table th {
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  background-color: #edf3f7;
+  border-bottom: 1px solid #d5e0e8;
+  color: #356477;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ship-table td {
+  padding: 0.52rem 0.75rem;
+  border-bottom: 1px solid #edf3f7;
+  color: #1d303d;
+  white-space: nowrap;
+}
+
+.ship-table tbody tr:hover td {
+  background-color: #f8fbfd;
+}
+
+.ship-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* --- Bloques de Código y Outputs --- */
+.code-card {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #d5e0e8;
+}
+
+.code-card--python {
+  background-color: #10202b;
+  border-color: #10202b;
+}
+
+.code-card--output {
+  background-color: #f4f7f9;
+  border-style: dashed;
+  border-color: #82aec0;
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.9rem;
+  border-bottom: 1px solid rgba(130, 174, 192, 0.2);
+}
+
+.code-card--output .code-header {
+  border-bottom: 1px solid #d5e0e8;
+}
+
+.code-lang {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: #82aec0;
+}
+
+.code-card--output .code-lang {
+  color: #356477;
+}
+
+.code-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.code-btn {
+  padding: 0.2rem 0.6rem;
+  border-radius: 5px;
+  border: 1px solid #356477;
+  background-color: transparent;
+  color: #dce6ed;
+  font-family: "Oswald", sans-serif;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.code-btn:hover {
+  background-color: #82aec0;
+  color: #10202b;
+  border-color: #82aec0;
+}
+
+.code-pre {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #e6eff5;
+}
+
+.code-card--output .code-pre {
+  color: #1d303d;
+}
+
+/* --- Métricas KPI (estilo instrumentación naval) --- */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.metric-box {
+  padding: 1rem 1.15rem;
+  border: 1px solid #d5e0e8;
+  border-top: 3px solid #c83e37;
+  border-radius: 8px;
+  background-color: #f8fbfd;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.metric-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: #356477;
+}
+
+.metric-value {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 2.1rem;
+  line-height: 1.1;
+  color: #10202b;
+}
+
+.metric-desc {
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: #526b7a;
+}
+
+/* --- Tableau --- */
+.tableau-wrapper {
+  width: 100%;
+  min-height: 520px;
+  border: 1px solid #d5e0e8;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #f4f7f9;
+}
+
+/* --- Responsivo --- */
+@media (max-width: 760px) {
+  .ship-content {
+    padding: 5rem 1rem 3rem;
+  }
+
+  .ship-card {
+    padding: 1.25rem;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

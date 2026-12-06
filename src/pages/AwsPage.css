@@ -1,0 +1,303 @@
+/*
+ * @file AwsPage.css
+ * @description Estilos y diseño responsivo para la página de arquitectura AWS.
+ *
+ * Funcionalidades Clave:
+ * - Estilos base y contenedores principales de la vista.
+ * - Diagrama de arquitectura interactivo con nodos y conectores.
+ * - Tarjetas de detalle dinámicas y transiciones de estado.
+ * - Adaptación responsiva para dispositivos móviles.
+ */
+
+.aws-page {
+  width: 100%;
+  height: 100vh;
+  overflow-y: auto;
+  background-color: #fcf8ee;
+  color: #0a0908;
+  font-family: "Oswald", sans-serif;
+  box-sizing: border-box;
+}
+
+.aws-content {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 3rem 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.aws-header {
+  text-align: center;
+}
+
+.aws-eyebrow {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: #5e503f;
+}
+
+.aws-header h1 {
+  margin: 0.15rem 0 0.25rem;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 2.5rem;
+  letter-spacing: 0.05em;
+  font-weight: 400;
+}
+
+.aws-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: #5e503f;
+}
+
+/* --- Diagrama --- */
+.arch-diagram {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid #d6cbb8;
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+
+.arch-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.arch-client,
+.arch-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.75rem 0.9rem;
+  min-width: 110px;
+  border-radius: 10px;
+  background-color: #fcf8ee;
+  border: 1px solid #d6cbb8;
+  color: #0a0908;
+  font-family: "Oswald", sans-serif;
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.arch-client {
+  border-style: dashed;
+  background-color: transparent;
+  margin-top: 0.5rem;
+}
+
+.arch-node {
+  cursor: pointer;
+}
+
+.arch-node--secondary {
+  border-style: dashed;
+  background-color: transparent;
+}
+
+
+.arch-node:hover {
+  border-color: #0a0908;
+  background-color: #f1e3ba;
+  transform: translateY(-2px);
+}
+
+.arch-node.is-active {
+  border: 1.5px solid #0a0908;
+  background-color: #f1e3ba;
+  box-shadow: 0 4px 12px rgba(10, 9, 8, 0.08);
+}
+
+.arch-node img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+
+
+
+.node-badge {
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: #5e503f;
+}
+
+.node-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.node-role {
+  font-size: 0.68rem;
+  font-weight: 300;
+  color: #5e503f;
+}
+
+/* --- Conectores horizontales --- */
+.arch-connector {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 40px;
+}
+
+.connector-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: #5e503f;
+  margin-bottom: 0.2rem;
+}
+
+.connector-line {
+  width: 100%;
+  height: 1px;
+  background-color: #0a0908;
+  position: relative;
+}
+
+.connector-line::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -3px;
+  border-top: 3.5px solid transparent;
+  border-bottom: 3.5px solid transparent;
+  border-left: 6px solid #0a0908;
+}
+
+/* --- Columna S3 + KMS --- */
+.arch-origin-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.arch-vertical-connector {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.3rem 0;
+}
+
+.vertical-line {
+  width: 1px;
+  height: 20px;
+  border-left: 1px dashed #5e503f;
+}
+
+/* --- Tarjeta de detalle --- */
+.detail-card {
+  padding: 1.25rem 1.75rem;
+  border: 1px solid #0a0908;
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid #eae0d5;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.detail-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.detail-step {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.75rem;
+  color: #c6ac8f;
+  line-height: 1;
+}
+
+.detail-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+
+.detail-icon img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.detail-title-group h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.detail-relation {
+  margin: 0.1rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: #5e503f;
+}
+
+.detail-description {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: #22333b;
+}
+
+.next-step-btn {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid #0a0908;
+  border-radius: 6px;
+  background-color: #fcf8ee;
+  color: #0a0908;
+  font-family: "Oswald", sans-serif;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.next-step-btn:hover {
+  background-color: #f1e3ba;
+}
+
+/* --- Responsivo para pantallas chicas --- */
+@media (max-width: 760px) {
+  .arch-main-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .arch-connector {
+    margin-top: 0.4rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .connector-line {
+    width: 1px;
+    height: 24px;
+  }
+
+  .connector-line::after {
+    display: none;
+  }
+
+  .detail-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

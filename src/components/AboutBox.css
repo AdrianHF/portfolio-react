@@ -1,0 +1,138 @@
+.about-box {
+  position: fixed;
+  top: 2rem;
+  left: 2.25rem;
+  z-index: 10;
+  max-width: 340px;
+  font-family: "Oswald", sans-serif;
+  color: #0a0908;
+  user-select: none;
+  transition: opacity 0.3s ease;
+}
+
+.about-box.is-dimmed {
+  opacity: 0.75;
+}
+
+.about-eyebrow {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  color: #5e503f;
+  font-weight: 500;
+}
+
+.about-name {
+  margin: 0.15rem 0 0.2rem;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 2.75rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  font-weight: 400;
+  color: #0a0908;
+}
+
+.about-roles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: #5e503f;
+  margin-bottom: 0.85rem;
+}
+
+.about-sep {
+  margin-left: 0.35rem;
+  color: #c6ac8f;
+  font-weight: 600;
+}
+
+/* --- Botón divisor ABOUT --- */
+.about-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.25rem 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: "Oswald", sans-serif;
+  color: #0a0908;
+}
+
+.about-toggle-line {
+  flex: 1;
+  height: 1px;
+  background-color: #c6ac8f;
+  transition: background-color 0.2s ease;
+}
+
+.about-toggle-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  font-weight: 500;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid #d6cbb8;
+  border-radius: 4px;
+  background-color: #fcf8ee;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.about-toggle:hover .about-toggle-line,
+.about-toggle.is-open .about-toggle-line {
+  background-color: #0a0908;
+}
+
+.about-toggle:hover .about-toggle-label,
+.about-toggle.is-open .about-toggle-label {
+  background-color: #f1e3ba;
+  border-color: #0a0908;
+}
+
+/* --- Tarjeta desplegable de bio --- */
+.about-bio {
+  margin-top: 0.75rem;
+  padding: 1rem 1.15rem;
+  background-color: #ffffff;
+  border: 1px solid #d6cbb8;
+  border-left: 3px solid #0a0908;
+  border-radius: 8px;
+  animation: aboutFadeIn 0.22s ease;
+}
+
+.about-bio {
+  margin-top: 0.75rem;
+  padding: 0.15rem 0 0.15rem 0.9rem;
+  background-color: transparent;
+  border: none;
+  border-left: 1px solid #0a0908;
+  border-radius: 0;
+  animation: aboutFadeIn 0.22s ease;
+}
+
+@keyframes aboutFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .about-box {
+    top: 1.25rem;
+    left: 1.25rem;
+    right: 1.25rem;
+    max-width: none;
+  }
+
+  .about-name {
+    font-size: 2.2rem;
+  }
+}
