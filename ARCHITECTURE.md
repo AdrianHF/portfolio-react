@@ -85,6 +85,59 @@ portfolio-react
 
 ## Módulos
 
+### `src/components/TreeGraph.css` (CONTEO DE LINEAS DE CODIGO: 244)
+
+```css
+/*
+ * @file TreeGraph.css
+ * @component TreeGraph
+ * @description Estilos y animaciones para el componente de visualización de grafo de árbol interactivo.
+ *
+ * Funcionalidades Clave:
+ * - Lienzo SVG responsivo con patrón de fondo texturizado y tipografía personalizada.
+ * - Estilos y animaciones de pulso para el nodo raíz interactivo y sus símbolos de expansión.
+ * - Definición visual para nodos activos y estados de construcción (WIP) con efectos hover.
+ * - Maquetación de la ficha técnica flotante (inspector) y el colofón técnico inferior.
+ */
+```
+
+### `src/components/TreeGraph.jsx` (CONTEO DE LINEAS DE CODIGO: 213)
+
+```jsx
+/**
+ * @file TreeGraph.jsx
+ * @component TreeGraph
+ * @description Renderiza un grafo interactivo en forma de árbol genealógico/de proyectos con nodos navegables y estados expandibles.
+ *
+ * Funcionalidades Clave:
+ * - Control de expansión y colapso del árbol interactivo mediante un nodo raíz animado.
+ * - Renderizado dinámico de conexiones (líneas) y nodos geolocalizados en SVG.
+ * - Soporte para enlaces internos de React Router y enlaces externos en una nueva pestaña.
+ * - Inspector flotante de metadatos para visualizar información detallada de cada nodo al hacer hover.
+ *
+ * @returns {JSX.Element} Elemento raíz que contiene el lienzo SVG y los componentes de interfaz del árbol.
+ *
+ * @public:  TreeGraph
+ * @imports: react, react-router-dom, ../data/treeData, ./SpecialIcons, ./AboutBox, ./TreeGraph.css
+ */
+```
+
+### `src/index.css` (CONTEO DE LINEAS DE CODIGO: 96)
+
+```css
+/*
+ * @file index.css
+ * @description Estilos globales y clases de utilidad para la aplicación, incluyendo configuraciones tipográficas y efectos de interacción visual.
+ *
+ * Funcionalidades Clave:
+ * - Configura el layout raíz de la aplicación con dimensiones completas y color de fondo predeterminado.
+ * - Define familias tipográficas personalizadas como "Bebas Neue" y "Oswald".
+ * - Proporciona clases de utilidad para prevenir la selección de texto (.no-select) y gestionar interactividad (.clickable).
+ * - Implementa transiciones y efectos de "hover" para elementos gráficos y SVG.
+ * - Gestiona estados visuales específicos para la primera visita de la página.
+ */
+```
+
 ### `src/pages/AwsPage.css` (CONTEO DE LINEAS DE CODIGO: 304)
 
 ```css

@@ -1,32 +1,332 @@
-#divContainer {
+.cv-page {
   width: 100%;
+  min-height: 100vh;
+  overflow-y: auto;
+  background-color: #fcf8ee;
+  background-image: radial-gradient(#d6cbb8 1px, transparent 1px);
+  background-size: 26px 26px;
+  color: #0a0908;
+  font-family: "Oswald", sans-serif;
+  box-sizing: border-box;
+}
+
+.cv-dashboard {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 5.25rem 2rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* --- Header del Dashboard --- */
+.cv-dash-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #0a0908;
+}
+
+.cv-eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: #5e503f;
+  font-weight: 500;
+}
+
+.cv-dash-title h1 {
+  margin: 0.15rem 0 0;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 3.1rem;
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  font-weight: 400;
+  color: #0a0908;
+}
+
+.cv-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.2rem;
+  border: 1px solid #0a0908;
+  border-radius: 4px;
+  background-color: #0a0908;
+  color: #fcf8ee;
+  text-decoration: none;
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.cv-download-btn:hover {
+  background-color: #f1e3ba;
+  color: #0a0908;
+}
+
+/* --- Fila de KPIs --- */
+.cv-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+}
+
+.cv-kpi-card {
+  background-color: #ffffff;
+  border: 1px solid #d6cbb8;
+  border-top: 2px solid #0a0908;
+  border-radius: 4px;
+  padding: 0.9rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.cv-kpi-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: #8c7a62;
+  font-weight: 500;
+}
+
+.cv-kpi-value {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.85rem;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  font-weight: 400;
+  color: #0a0908;
+}
+
+.cv-kpi-sub {
+  font-size: 0.78rem;
+  font-weight: 300;
+  color: #5e503f;
+}
+
+/* --- Grid principal de 2 columnas --- */
+.cv-main-grid {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.cv-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* --- Paneles estilo Tableau --- */
+.cv-panel {
+  background-color: #ffffff;
+  border: 1px solid #d6cbb8;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.cv-panel-header {
+  padding: 0.65rem 1rem;
+  background-color: #f7f2e6;
+  border-bottom: 1px solid #d6cbb8;
+  display: flex;
+  align-items: center;
+}
+
+.cv-panel-header--spread {
+  justify-content: space-between;
+}
+
+.cv-panel-header h2 {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: #0a0908;
+}
+
+.cv-record-count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  color: #5e503f;
+  letter-spacing: 0.08em;
+}
+
+/* --- Contacto (Sidebar) --- */
+.cv-contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem 1rem;
+}
+
+.cv-contact-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #eae0d5;
+}
+
+.cv-contact-row:last-child {
+  border-bottom: none;
+}
+
+.cv-contact-key {
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  color: #8c7a62;
+}
+
+.cv-contact-row a {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #0a0908;
+  text-decoration: none;
+  word-break: break-all;
+  transition: color 0.15s ease;
+}
+
+.cv-contact-row a:hover {
+  color: #5e503f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* --- Barras horizontales (Focus Areas) --- */
+.cv-bars-list {
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.cv-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.cv-bar-label-row {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: #1f2421;
+}
+
+.cv-bar-track {
+  width: 100%;
+  height: 7px;
+  background-color: #f1e9d8;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.cv-bar-fill {
   height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  background-color: white;
+  background-color: #0a0908;
 }
 
-#CanvaFormat {
-  position: absolute;
-  top: 5%;
-  left: 10%;
-  width: 30%;
-  height: 70%;
-  color: black;
-  font-size: 200%;
-  text-align: center;
-  font-family: "Bebas Neue", sans-serif;
+/* --- Tabla tipo Worksheet (Derecha) --- */
+.cv-table {
+  display: flex;
+  flex-direction: column;
 }
 
-#HarvardFormat {
-  position: absolute;
-  top: 5%;
-  left: 50%;
-  width: 30%;
-  height: 70%;
-  color: black;
-  font-size: 200%;
-  text-align: center;
-  font-family: "Bebas Neue", sans-serif;
+.cv-table-head {
+  display: grid;
+  grid-template-columns: 40px 108px 1fr;
+  gap: 0.75rem;
+  padding: 0.55rem 1rem;
+  border-bottom: 1px solid #d6cbb8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: #8c7a62;
+}
+
+.cv-table-row {
+  display: grid;
+  grid-template-columns: 40px 108px 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #eae0d5;
+  transition: background-color 0.14s ease;
+}
+
+.cv-table-row:last-child {
+  border-bottom: none;
+}
+
+.cv-table-row:hover {
+  background-color: #fcf8ee;
+}
+
+.cv-cell-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  color: #8c7a62;
+}
+
+.cv-tag-pill {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid #d6cbb8;
+  border-radius: 3px;
+  background-color: #f7f2e6;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: #5e503f;
+  font-weight: 500;
+}
+
+.cv-cell-text {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 300;
+  line-height: 1.55;
+  color: #1f2421;
+}
+
+/* --- Responsivo --- */
+@media (max-width: 960px) {
+  .cv-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cv-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .cv-dashboard {
+    padding: 5.25rem 1rem 3rem;
+  }
+
+  .cv-dash-title h1 {
+    font-size: 2.3rem;
+  }
+
+  .cv-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-table-head {
+    display: none;
+  }
+
+  .cv-table-row {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .cv-cell-id {
+    display: none;
+  }
 }

@@ -1,3 +1,15 @@
+/*
+ * @file TreeGraph.css
+ * @component TreeGraph
+ * @description Estilos y animaciones para el componente de visualización de grafo de árbol interactivo.
+ *
+ * Funcionalidades Clave:
+ * - Lienzo SVG responsivo con patrón de fondo texturizado y tipografía personalizada.
+ * - Estilos y animaciones de pulso para el nodo raíz interactivo y sus símbolos de expansión.
+ * - Definición visual para nodos activos y estados de construcción (WIP) con efectos hover.
+ * - Maquetación de la ficha técnica flotante (inspector) y el colofón técnico inferior.
+ */
+
 .tree-canvas {
   position: relative;
   width: 100vw;
@@ -68,20 +80,34 @@
 
 .node-circle--wip {
   fill: #fcf8ee;
-  stroke: #8c7a62;
+  stroke: #000000;
   stroke-width: 1.6;
   stroke-dasharray: 3.5 2.5;
 }
 
 .node-group:hover .node-circle--wip {
   stroke: #0a0908;
-  fill: #f5efe1;
+  fill: #f1e3ba;
+}
+
+.node-icon-wrapper {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.22s ease, opacity 0.18s ease;
+}
+
+.node-icon-wrapper.is-visible {
+  transform: scale(1);
+  opacity: 1;
 }
 
 /* Ícono de Under Construction con jerarquía visual más suave */
 .wip-icon {
-  fill: #5e503f;
-  opacity: 0.55;
+  fill: #000000;
+  opacity: 1;
   transition: opacity 0.18s ease, fill 0.18s ease;
 }
 
@@ -143,6 +169,39 @@
   .node-inspector {
     display: none;
   }
+}
+
+.root-toggle-group {
+  cursor: pointer;
+}
+
+.root-inner-circle {
+  fill: #fcf8ee;
+  transition: fill 0.18s ease;
+}
+
+.root-toggle-group:hover .root-inner-circle {
+  fill: #f1e3ba;
+}
+
+.root-symbol-line {
+  stroke: #0a0908;
+  stroke-width: 1;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.root-symbol-vertical {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleY(1);
+  opacity: 1;
+  transition: transform 0.2s ease, opacity 0.16s ease;
+}
+
+.root-symbol-vertical.is-collapsed {
+  transform: scaleY(0);
+  opacity: 0;
 }
 /* --- Colofón técnico (esquina inferior izquierda, solo lectura) --- */
 .tree-colophon {

@@ -1,3 +1,15 @@
+/*
+ * @file index.css
+ * @description Estilos globales y clases de utilidad para la aplicación, incluyendo configuraciones tipográficas y efectos de interacción visual.
+ *
+ * Funcionalidades Clave:
+ * - Configura el layout raíz de la aplicación con dimensiones completas y color de fondo predeterminado.
+ * - Define familias tipográficas personalizadas como "Bebas Neue" y "Oswald".
+ * - Proporciona clases de utilidad para prevenir la selección de texto (.no-select) y gestionar interactividad (.clickable).
+ * - Implementa transiciones y efectos de "hover" para elementos gráficos y SVG.
+ * - Gestiona estados visuales específicos para la primera visita de la página.
+ */
+
 html,
 body,
 #root {
@@ -77,13 +89,7 @@ body,
   fill: #f1e3ba;
 }
 
-.black-circle {
-  fill: #fcf8ee;
-}
 
-.black-circle:hover {
-  fill: black;
-}
 
 #wholePageSvg.first-visit .circle-hover {
   fill: #c4bdab;

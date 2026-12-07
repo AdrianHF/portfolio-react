@@ -37,7 +37,7 @@ export const TREE_NODES = [
   // Nodos activos
   {
     id: 'circle2', cx: '40%', cy: '78.3%', type: 'cv', to: '/cv', external: false, status: 'active',
-    step: '01', title: 'Curriculum Vitae', meta: 'Canva Format · Simple Format (PDF)',
+    step: '01', title: 'Curriculum Vitae', meta: 'Data & AI Engineering · PDF Download',
   },
   {
     id: 'circle3', cx: '33%', cy: '74%', type: 'kaggle', to: 'https://www.kaggle.com/felixhernandez0', external: true, status: 'active',
@@ -89,12 +89,36 @@ export const TREE_NODES = [
     step: '11', title: 'Excel Notebook', meta: 'Spreadsheet Modeling · Kaggle Analysis',
     icon: { width: '4.5%', height: '4.5%', x: '60.65%', y: '72.6%' },
   },
+{
+  id: 'circle10',
+  cx: '44%',
+  cy: '56%',
+  type: 'maps',
+  to: '/maps',
+  external: false,
+  status: 'active',
+  step: '12',
+  title: 'Logistics Map Visualization',
+  meta: 'Geospatial Routing · Interactive Maps',
+  icon: { width: '4.6%', height: '4.6%', x: '41.7%', y: '53.7%' },
+},
 
+{
+  id: 'circle11',
+  cx: '40%',
+  cy: '44%',
+  type: 'ai',
+  to: '/ai',
+  external: false,
+  status: 'active',
+  step: '13',
+  title: 'Agentic AI Tools',
+  meta: 'Multi-Agent Workflows · Automation · LangGraph',
+  icon: { width: '4.6%', height: '4.6%', x: '37.7%', y: '41.7%' },
+},
   // Nodos en construcción
   { id: 'circle5', cx: '19%', cy: '52%', to: '/wip', status: 'wip' },
   { id: 'circle7', cx: '36%', cy: '55%', to: '/wip', status: 'wip' },
-  { id: 'circle10', cx: '44%', cy: '56%', to: '/wip', status: 'wip' },
-  { id: 'circle11', cx: '40%', cy: '44%', to: '/wip', status: 'wip' },
   { id: 'circle12', cx: '41.5%', cy: '29%', to: '/wip', status: 'wip' },
   { id: 'circle13', cx: '33%', cy: '25%', to: '/wip', status: 'wip' },
   { id: 'circle14', cx: '41%', cy: '20%', to: '/wip', status: 'wip' },

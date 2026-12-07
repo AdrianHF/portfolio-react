@@ -1,3 +1,20 @@
+/**
+ * @file TreeGraph.jsx
+ * @component TreeGraph
+ * @description Renderiza un grafo interactivo en forma de árbol genealógico/de proyectos con nodos navegables y estados expandibles.
+ *
+ * Funcionalidades Clave:
+ * - Control de expansión y colapso del árbol interactivo mediante un nodo raíz animado.
+ * - Renderizado dinámico de conexiones (líneas) y nodos geolocalizados en SVG.
+ * - Soporte para enlaces internos de React Router y enlaces externos en una nueva pestaña.
+ * - Inspector flotante de metadatos para visualizar información detallada de cada nodo al hacer hover.
+ *
+ * @returns {JSX.Element} Elemento raíz que contiene el lienzo SVG y los componentes de interfaz del árbol.
+ *
+ * @public:  TreeGraph
+ * @imports: react, react-router-dom, ../data/treeData, ./SpecialIcons, ./AboutBox, ./TreeGraph.css
+ */
+
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { TREE_LINES, TREE_NODES } from '../data/treeData';
@@ -57,16 +74,44 @@ export default function TreeGraph() {
           </>
         )}
 
-        <circle cx="50%" cy="88%" r="1.5%" fill="#fcf8ee" stroke="#0a0908" strokeWidth="1" />
-        <circle cx="50%" cy="88%" r="1%" fill="#fcf8ee" stroke="#0a0908" strokeWidth="1.8" />
-        <circle
-          id="black-circle"
-          className="black-circle clickable"
-          cx="50%"
-          cy="88%"
-          r="1%"
+        {/* Nodo raíz (botón principal + / -) */}
+        <g
+          id="root-toggle-btn"
+          className={`root-toggle-group ${isActive ? 'is-active' : ''}`}
           onClick={handleToggle}
-        />
+          role="button"
+          tabIndex={0}
+          aria-label={isActive ? 'Collapse portfolio tree' : 'Expand portfolio tree'}
+        >
+          <circle cx="50%" cy="88%" r="1.5%" fill="#fcf8ee" stroke="#0a0908" strokeWidth="1" />
+          <circle
+            className="root-inner-circle"
+            cx="50%"
+            cy="88%"
+            r="1.05%"
+            fill="#fcf8ee"
+            stroke="#0a0908"
+            strokeWidth="1"
+          />
+
+          {/* Barra horizontal (siempre visible, forma el '-' cuando se activa) */}
+          <line
+            className="root-symbol-line"
+            x1="49.45%"
+            y1="88%"
+            x2="50.55%"
+            y2="88%"
+          />
+
+          {/* Barra vertical (se colapsa en el centro para pasar de '+' a '-') */}
+          <line
+            className={`root-symbol-line root-symbol-vertical ${isActive ? 'is-collapsed' : ''}`}
+            x1="50%"
+            y1="87.15%"
+            x2="50%"
+            y2="88.85%"
+          />
+        </g>
 
         {/* Nodos e íconos */}
         <g className="enlargeCircles">
@@ -88,33 +133,35 @@ export default function TreeGraph() {
                   r={isActive ? '2%' : '1%'}
                 />
 
-                {/* Texto CV */}
-                {isActive && node.type === 'cv' && (
-                  <text
-                    x="40%"
-                    y="78.27%"
-                    className="cvText no-select cvFont"
-                    fontSize="200%"
-                    fill="#E6AB00"
-                    textAnchor="middle"
-                    dominantBaseline="middle"
-                  >
-                    CV
-                  </text>
-                )}
+                <g className={`node-icon-wrapper ${isActive ? 'is-visible' : ''}`}>
+                  {/* Texto CV */}
+                  {node.type === 'cv' && (
+                    <text
+                      x="40%"
+                      y="78.27%"
+                      className="cvText no-select cvFont"
+                      fontSize="200%"
+                      fill="#E6AB00"
+                      textAnchor="middle"
+                      dominantBaseline="middle"
+                    >
+                      CV
+                    </text>
+                  )}
 
-                {/* Íconos especiales (SQL, Python, Tableau, etc.) */}
-                {isActive && node.icon && (
-                  <SpecialIcon type={node.type} {...node.icon} />
-                )}
+                  {/* Íconos especiales (SQL, Python, Tableau, etc.) */}
+                  {node.icon && (
+                    <SpecialIcon type={node.type} {...node.icon} />
+                  )}
 
-                {/* Ícono de Under Construction para nodos WIP */}
-                {isActive && isWip && (
-                  <UnderConstructionIcon
-                    x={adjustPercent(node.cx, -1.7)}
-                    y={adjustPercent(node.cy, -2.1)}
-                  />
-                )}
+                  {/* Ícono de Under Construction para nodos WIP */}
+                  {isWip && (
+                    <UnderConstructionIcon
+                      x={adjustPercent(node.cx, -1.7)}
+                      y={adjustPercent(node.cy, -2.1)}
+                    />
+                  )}
+                </g>
               </g>
             );
 
