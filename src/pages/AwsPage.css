@@ -1,12 +1,13 @@
 /*
  * @file AwsPage.css
- * @description Estilos y diseño responsivo para la página de arquitectura AWS.
+ * @description Estilos y diseño responsivo para la página de arquitectura y despliegue en AWS.
  *
  * Funcionalidades Clave:
- * - Estilos base y contenedores principales de la vista.
- * - Diagrama de arquitectura interactivo con nodos y conectores.
- * - Tarjetas de detalle dinámicas y transiciones de estado.
- * - Adaptación responsiva para dispositivos móviles.
+ * - Define el diseño visual y la paleta de colores de la interfaz de AWS.
+ * - Estiliza el diagrama de arquitectura interactivo y sus nodos.
+ * - Configura conectores visuales horizontales y verticales para relacionar componentes.
+ * - Da formato a la tarjeta de detalle y sus elementos dinámicos.
+ * - Incorpora adaptaciones responsivas para dispositivos móviles.
  */
 
 .aws-page {

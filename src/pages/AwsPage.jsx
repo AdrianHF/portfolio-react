@@ -1,15 +1,15 @@
 /**
  * @file AwsPage.jsx
  * @component AwsPage
- * @description Muestra una vista interactiva de la arquitectura frontend y de infraestructura en AWS que soporta la aplicación.
+ * @description Muestra una vista interactiva de la arquitectura de infraestructura AWS y el frontend en React.
  *
  * Funcionalidades Clave:
- * - Visualización interactiva de nodos tecnológicos (React, Route 53, CloudFront, S3, Vite, KMS)
- * - Tarjeta de detalles dinámicamente actualizada según el nodo seleccionado
- * - Navegación secuencial paso a paso a través de la infraestructura
- * - Diagrama de arquitectura responsivo que ilustra el flujo de entrega de la SPA
+ * - Visualización interactiva de nodos que componen la arquitectura serverless.
+ * - Detalle paso a paso de los servicios involucrados (React, Route 53, CloudFront, S3, Vite, KMS).
+ * - Navegación secuencial y selección directa de componentes desde un diagrama visual.
+ * - Renderizado dinámico de iconos y relaciones técnicas por cada nodo de infraestructura.
  *
- * @returns {JSX.Element} Componente de página con la arquitectura de AWS y React
+ * @returns {JSX.Element} Componente de página con el diagrama de arquitectura y detalles de despliegue.
  *
  * @public:  AwsPage
  * @imports: react, ../components/HomeButton, ./AwsPage.css
@@ -43,7 +43,7 @@ function ViteMiniIcon() {
 const SERVICES = {
   react: {
     id: 'react',
-    step: '01',
+    step: '06',
     name: 'React SPA (Client)',
     role: 'UI & Client Routing',
     tag: 'FRONTEND',
@@ -53,7 +53,7 @@ const SERVICES = {
   },
   route53: {
     id: 'route53',
-    step: '02',
+    step: '05',
     name: 'Amazon Route 53',
     role: 'DNS & Routing',
     tag: 'AWS',
@@ -64,7 +64,7 @@ const SERVICES = {
   },
   cloudfront: {
     id: 'cloudfront',
-    step: '03',
+    step: '04',
     name: 'Amazon CloudFront',
     role: 'CDN & SPA Fallback',
     tag: 'AWS',
@@ -75,7 +75,7 @@ const SERVICES = {
   },
   s3: {
     id: 's3',
-    step: '04',
+    step: '02',
     name: 'Amazon S3',
     role: 'Static Origin',
     tag: 'AWS',
@@ -86,7 +86,7 @@ const SERVICES = {
   },
   vite: {
     id: 'vite',
-    step: '05',
+    step: '01',
     name: 'Vite Build Pipeline',
     role: 'Bundler & Code Split',
     tag: 'BUILD',
@@ -96,7 +96,7 @@ const SERVICES = {
   },
   kms: {
     id: 'kms',
-    step: '06',
+    step: '03',
     name: 'AWS KMS',
     role: 'Encryption at Rest',
     tag: 'AWS',
@@ -107,10 +107,10 @@ const SERVICES = {
   },
 };
 
-const FLOW_ORDER = ['react', 'route53', 'cloudfront', 's3', 'vite', 'kms'];
+const FLOW_ORDER = ['vite','s3','kms','cloudfront', 'route53', 'react'];
 
 export default function AwsPage() {
-  const [selectedId, setSelectedId] = useState('react');
+  const [selectedId, setSelectedId] = useState('vite');
   const active = SERVICES[selectedId];
 
   const handleNext = () => {
@@ -160,55 +160,7 @@ export default function AwsPage() {
         {/* Diagrama de relaciones */}
         <section className="arch-diagram" aria-label="React and AWS Architecture Flow">
           <div className="arch-main-row">
-            <button
-              type="button"
-              className={`arch-node ${selectedId === 'react' ? 'is-active' : ''}`}
-              onClick={() => setSelectedId('react')}
-            >
-              <span className="node-badge">CLIENT</span>
-              <ReactMiniIcon />
-              <span className="node-title">React SPA</span>
-              <span className="node-role">{SERVICES.react.role}</span>
-            </button>
-
-            <div className="arch-connector">
-              <span className="connector-label">DNS</span>
-              <div className="connector-line" />
-            </div>
-
-            <button
-              type="button"
-              className={`arch-node ${selectedId === 'route53' ? 'is-active' : ''}`}
-              onClick={() => setSelectedId('route53')}
-            >
-              <span className="node-badge">AWS</span>
-              <img src={SERVICES.route53.icon} alt="Route 53" />
-              <span className="node-title">Route 53</span>
-              <span className="node-role">{SERVICES.route53.role}</span>
-            </button>
-
-            <div className="arch-connector">
-              <span className="connector-label">HTTPS</span>
-              <div className="connector-line" />
-            </div>
-
-            <button
-              type="button"
-              className={`arch-node ${selectedId === 'cloudfront' ? 'is-active' : ''}`}
-              onClick={() => setSelectedId('cloudfront')}
-            >
-              <span className="node-badge">AWS</span>
-              <img src={SERVICES.cloudfront.icon} alt="CloudFront" />
-              <span className="node-title">CloudFront</span>
-              <span className="node-role">{SERVICES.cloudfront.role}</span>
-            </button>
-
-            <div className="arch-connector">
-              <span className="connector-label">ORIGIN</span>
-              <div className="connector-line" />
-            </div>
-
-            {/* Columna vertical: Vite Build -> S3 <- KMS */}
+            {/* Columna vertical: Vite Build -> S3 <- KMS (Origen al inicio) */}
             <div className="arch-origin-column">
               <button
                 type="button"
@@ -253,6 +205,54 @@ export default function AwsPage() {
                 <span className="node-role">{SERVICES.kms.role}</span>
               </button>
             </div>
+
+            <div className="arch-connector">
+              <span className="connector-label">ORIGIN</span>
+              <div className="connector-line" />
+            </div>
+
+            <button
+              type="button"
+              className={`arch-node ${selectedId === 'cloudfront' ? 'is-active' : ''}`}
+              onClick={() => setSelectedId('cloudfront')}
+            >
+              <span className="node-badge">AWS</span>
+              <img src={SERVICES.cloudfront.icon} alt="CloudFront" />
+              <span className="node-title">CloudFront</span>
+              <span className="node-role">{SERVICES.cloudfront.role}</span>
+            </button>
+
+            <div className="arch-connector">
+              <span className="connector-label">HTTPS</span>
+              <div className="connector-line" />
+            </div>
+
+            <button
+              type="button"
+              className={`arch-node ${selectedId === 'route53' ? 'is-active' : ''}`}
+              onClick={() => setSelectedId('route53')}
+            >
+              <span className="node-badge">AWS</span>
+              <img src={SERVICES.route53.icon} alt="Route 53" />
+              <span className="node-title">Route 53</span>
+              <span className="node-role">{SERVICES.route53.role}</span>
+            </button>
+
+            <div className="arch-connector">
+              <span className="connector-label">DNS</span>
+              <div className="connector-line" />
+            </div>
+
+            <button
+              type="button"
+              className={`arch-node ${selectedId === 'react' ? 'is-active' : ''}`}
+              onClick={() => setSelectedId('react')}
+            >
+              <span className="node-badge">CLIENT</span>
+              <ReactMiniIcon />
+              <span className="node-title">React SPA</span>
+              <span className="node-role">{SERVICES.react.role}</span>
+            </button>
           </div>
         </section>
       </main>

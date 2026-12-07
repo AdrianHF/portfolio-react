@@ -2,7 +2,7 @@
 
 ## Árbol del proyecto
 ```
-portafolio-react
+portfolio-react
 ├── public
 │   ├── pdfs
 │   ├── svgIcons
@@ -85,18 +85,19 @@ portafolio-react
 
 ## Módulos
 
-### `src/pages/AwsPage.css` (CONTEO DE LINEAS DE CODIGO: 303)
+### `src/pages/AwsPage.css` (CONTEO DE LINEAS DE CODIGO: 304)
 
 ```css
 /*
  * @file AwsPage.css
- * @description Estilos y diseño responsivo para la página de arquitectura AWS.
+ * @description Estilos y diseño responsivo para la página de arquitectura y despliegue en AWS.
  *
  * Funcionalidades Clave:
- * - Estilos base y contenedores principales de la vista.
- * - Diagrama de arquitectura interactivo con nodos y conectores.
- * - Tarjetas de detalle dinámicas y transiciones de estado.
- * - Adaptación responsiva para dispositivos móviles.
+ * - Define el diseño visual y la paleta de colores de la interfaz de AWS.
+ * - Estiliza el diagrama de arquitectura interactivo y sus nodos.
+ * - Configura conectores visuales horizontales y verticales para relacionar componentes.
+ * - Da formato a la tarjeta de detalle y sus elementos dinámicos.
+ * - Incorpora adaptaciones responsivas para dispositivos móviles.
  */
 ```
 
@@ -106,15 +107,15 @@ portafolio-react
 /**
  * @file AwsPage.jsx
  * @component AwsPage
- * @description Muestra una vista interactiva de la arquitectura frontend y de infraestructura en AWS que soporta la aplicación.
+ * @description Muestra una vista interactiva de la arquitectura de infraestructura AWS y el frontend en React.
  *
  * Funcionalidades Clave:
- * - Visualización interactiva de nodos tecnológicos (React, Route 53, CloudFront, S3, Vite, KMS)
- * - Tarjeta de detalles dinámicamente actualizada según el nodo seleccionado
- * - Navegación secuencial paso a paso a través de la infraestructura
- * - Diagrama de arquitectura responsivo que ilustra el flujo de entrega de la SPA
+ * - Visualización interactiva de nodos que componen la arquitectura serverless.
+ * - Detalle paso a paso de los servicios involucrados (React, Route 53, CloudFront, S3, Vite, KMS).
+ * - Navegación secuencial y selección directa de componentes desde un diagrama visual.
+ * - Renderizado dinámico de iconos y relaciones técnicas por cada nodo de infraestructura.
  *
- * @returns {JSX.Element} Componente de página con la arquitectura de AWS y React
+ * @returns {JSX.Element} Componente de página con el diagrama de arquitectura y detalles de despliegue.
  *
  * @public:  AwsPage
  * @imports: react, ../components/HomeButton, ./AwsPage.css
