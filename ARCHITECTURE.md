@@ -5,44 +5,38 @@
 portfolio-react
 ├── public
 │   ├── pdfs
-│   ├── svgIcons
-│   │   ├── aws.svg
-│   │   ├── banana.svg
-│   │   ├── cloudfrontIcon.svg
-│   │   ├── cv.svg
-│   │   ├── excel.svg
-│   │   ├── excelIconBW.svg
-│   │   ├── expand.svg
-│   │   ├── f.svg
-│   │   ├── github.svg
-│   │   ├── kaggle.svg
-│   │   ├── kmsIcon.svg
-│   │   ├── linkedin.svg
-│   │   ├── moneySign.svg
-│   │   ├── numberOne.svg
-│   │   ├── person.svg
-│   │   ├── phone.svg
-│   │   ├── powerbi.svg
-│   │   ├── python.svg
-│   │   ├── react-seeklogo.svg
-│   │   ├── rightArrow.svg
-│   │   ├── route53.svg
-│   │   ├── s3Icon.svg
-│   │   ├── sadFace.svg
-│   │   ├── ship.svg
-│   │   ├── sql.svg
-│   │   ├── square.svg
-│   │   ├── tableauIcon.svg
-│   │   ├── tableauIconBW.svg
-│   │   ├── treeIcon.svg
-│   │   └── underConstruction.svg
-│   ├── favicon.svg
-│   └── icons.svg
+│   └── svgIcons
+│       ├── aws.svg
+│       ├── banana.svg
+│       ├── cloudfrontIcon.svg
+│       ├── cv.svg
+│       ├── excel.svg
+│       ├── excelIconBW.svg
+│       ├── expand.svg
+│       ├── f.svg
+│       ├── github.svg
+│       ├── kaggle.svg
+│       ├── kmsIcon.svg
+│       ├── linkedin.svg
+│       ├── moneySign.svg
+│       ├── numberOne.svg
+│       ├── person.svg
+│       ├── phone.svg
+│       ├── powerbi.svg
+│       ├── python.svg
+│       ├── react-seeklogo.svg
+│       ├── rightArrow.svg
+│       ├── route53.svg
+│       ├── s3Icon.svg
+│       ├── sadFace.svg
+│       ├── ship.svg
+│       ├── sql.svg
+│       ├── square.svg
+│       ├── tableauIcon.svg
+│       ├── tableauIconBW.svg
+│       ├── treeIcon.svg
+│       └── underConstruction.svg
 ├── src
-│   ├── assets
-│   │   ├── hero.png
-│   │   ├── react.svg
-│   │   └── vite.svg
 │   ├── components
 │   │   ├── AboutBox.css
 │   │   ├── AboutBox.jsx
@@ -175,8 +169,32 @@ portfolio-react
  */
 ```
 
-### `src/pages/CvPage.css` (CONTEO DE LINEAS DE CODIGO: 32)
+### `src/pages/PythonPage.css` (CONTEO DE LINEAS DE CODIGO: 315)
 
 ```css
-#divContainer {
+/*
+ * @file PythonPage.css
+ * @description Estilos y diseño visual para la página de Python, incluyendo componentes de tarjetas, explorador de scripts y paneles de código.
+ *
+ * Funcionalidades Clave:
+ * - Estilos tipográficos y de color temáticos para Python.
+ * - Diseño de tarjetas de proyectos y contenedores responsivos.
+ * - Estilos interactivos para el explorador de archivos y elementos activos.
+ * - Panel de código con barra de herramientas, controles de copia y scroll personalizado.
+ * - Adaptabilidad responsive mediante media queries para dispositivos móviles.
+ */
+```
+
+### `src/pages/ShipPage.css` (CONTEO DE LINEAS DE CODIGO: 387)
+
+```css
+/*
+ * @file ShipPage.css
+ * @description Estilos CSS para la vista ShipPage con temática editorial y naval.
+ *
+ * Funcionalidades Clave:
+ * - Estilos de layout principal y contenedor de secciones navales
+ * - Componentes de tarjetas, tablas de datasets con soporte scroll y pestañas interactivas
+ * - Bloques de código con sintaxis diferenciada y métricas KPI de instrumentación
+ */
 ```

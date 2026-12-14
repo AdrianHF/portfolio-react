@@ -1,3 +1,15 @@
+/*
+ * @file PythonPage.css
+ * @description Estilos y diseño visual para la página de Python, incluyendo componentes de tarjetas, explorador de scripts y paneles de código.
+ *
+ * Funcionalidades Clave:
+ * - Estilos tipográficos y de color temáticos para Python.
+ * - Diseño de tarjetas de proyectos y contenedores responsivos.
+ * - Estilos interactivos para el explorador de archivos y elementos activos.
+ * - Panel de código con barra de herramientas, controles de copia y scroll personalizado.
+ * - Adaptabilidad responsive mediante media queries para dispositivos móviles.
+ */
+
 .py-page {
   width: 100%;
   height: 100vh;
@@ -9,9 +21,9 @@
 }
 
 .py-content {
-  max-width: 1120px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 5.5rem 2rem 4rem;
+  padding: 5.5rem 2.5rem 4rem;
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -150,8 +162,8 @@
 /* --- Explorador de scripts + Visor --- */
 .py-explorer {
   display: grid;
-  grid-template-columns: 290px 1fr;
-  gap: 1.25rem;
+  grid-template-columns: 340px 1fr;
+  gap: 1.5rem;
   align-items: start;
 }
 

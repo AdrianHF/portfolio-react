@@ -9,6 +9,7 @@ const TableauPage = lazy(() => import('./pages/TableauPage'));
 const ExcelPage = lazy(() => import('./pages/ExcelPage'));
 const PythonPage = lazy(() => import('./pages/PythonPage'));
 const WipPage = lazy(() => import('./pages/WipPage'));
+const ReestructurasPage = lazy(() => import('./pages/ReestructurasPage'));
 
 function PlaceholderPage({ title }) {
   return (
@@ -35,6 +36,7 @@ export default function App() {
           <Route path="/ship" element={<ShipPage />} />
           <Route path="/money" element={<PlaceholderPage title="Money" />} />
           <Route path="/wip" element={<WipPage />} />
+          <Route path="/reestructuras" element={<ReestructurasPage />} />
           <Route path="*" element={<WipPage />} />
         </Routes>
       </Suspense>

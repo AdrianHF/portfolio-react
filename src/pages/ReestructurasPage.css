@@ -1,0 +1,330 @@
+/*
+ * @file ReestructurasPage.css
+ * @description Executive summary styles for ReestructurasPage, aligned with the site-wide
+ * editorial system (ShipPage / AwsPage): paper-tinted background, bordered cards with a
+ * 3px accent edge, Bebas Neue steps, monospace tags, and a route-style flow strip as the
+ * logistics personality cue.
+ */
+
+.rp-page {
+  width: 100%;
+  height: 100vh;
+  overflow-y: auto;
+  background-color: #f4f7f9;
+  color: #10202b;
+  font-family: "Oswald", sans-serif;
+  box-sizing: border-box;
+}
+
+.rp-content {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 5.5rem 2rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ---------- Header ---------- */
+.rp-header {
+  text-align: center;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #d5e0e8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.rp-eyebrow {
+  margin: 0;
+  font-family: ui-monospace, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  color: #465c73;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.rp-header h1 {
+  margin: 0.3rem 0 0.55rem;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 3.1rem;
+  letter-spacing: 0.05em;
+  font-weight: 400;
+  color: #10202b;
+  line-height: 1;
+}
+
+.rp-subtitle {
+  margin: 0 auto;
+  max-width: 720px;
+  font-size: 1rem;
+  font-weight: 300;
+  color: #4a6170;
+  line-height: 1.55;
+}
+
+/* ---------- CTA (Go to the app) ---------- */
+.rp-actions {
+  margin-top: 1.25rem;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.rp-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid #465c73;
+  border-radius: 6px;
+  background-color: #465c73;
+  color: #ffffff;
+  font-family: ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.rp-cta:hover {
+  background-color: #374a5e;
+  transform: translateY(-1px);
+}
+
+/* ---------- Route-style flow strip ---------- */
+.rp-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 1.5rem;
+  padding: 0.65rem 1rem;
+  width: 100%;
+  max-width: 680px;
+  border: 1px dashed #d5e0e8;
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+.rp-flow-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.rp-flow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #c86a3e; /* warm logistics accent */
+}
+
+.rp-flow-label {
+  font-family: ui-monospace, monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #465c73;
+}
+
+.rp-flow-connector {
+  flex: 0 1 28px;
+  min-width: 14px;
+  height: 1px;
+  border-top: 1px dashed #c86a3e;
+  opacity: 0.5;
+  margin: 0 0.1rem;
+}
+
+/* ---------- KPI strip ---------- */
+.rp-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  max-width: 900px;
+  margin-top: 1.75rem;
+  border: 1px solid #d5e0e8;
+  border-top: 3px solid #465c73;
+  border-radius: 10px;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.rp-kpi {
+  padding: 1rem 0.75rem;
+  border-right: 1px solid #e6edf2;
+  text-align: center;
+}
+
+.rp-kpi:last-child {
+  border-right: none;
+}
+
+.rp-kpi-value {
+  display: block;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.9rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: #465c73;
+}
+
+.rp-kpi-label {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #526b7a;
+}
+
+/* ---------- Section cards ---------- */
+.rp-modules {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.rp-section {
+  padding: 1.75rem 2rem;
+  border: 1px solid #d5e0e8;
+  border-left: 3px solid #465c73;
+  border-radius: 10px;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.rp-section-header {
+  border-bottom: 1px solid #e6edf2;
+  padding-bottom: 0.9rem;
+}
+
+.rp-section-title-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.rp-section-step {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 2.1rem;
+  color: #82aec0;
+  line-height: 1;
+}
+
+.rp-section-title-group h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: #10202b;
+}
+
+.rp-section-meta {
+  margin: 0.15rem 0 0;
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: #526b7a;
+}
+
+.rp-text {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: #243845;
+}
+
+/* ---------- Tags ---------- */
+.rp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.rp-tag {
+  font-family: ui-monospace, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  padding: 0.25rem 0.6rem;
+  border: 1px dashed #d5e0e8;
+  border-radius: 4px;
+  color: #526b7a;
+  text-transform: uppercase;
+  background-color: #f8fbfd;
+}
+
+/* ---------- Link (harness) ---------- */
+.rp-link {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #465c73;
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid #465c73;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.rp-link:hover {
+  color: #c86a3e;
+  border-bottom-color: #c86a3e;
+}
+
+/* ---------- Footer ---------- */
+.rp-footer {
+  margin-top: 0.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed #d5e0e8;
+  text-align: center;
+  font-family: ui-monospace, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  color: #526b7a;
+  opacity: 0.85;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  .rp-content {
+    padding: 5rem 1rem 3rem;
+  }
+
+  .rp-header h1 {
+    font-size: 2.4rem;
+  }
+
+  .rp-kpi-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rp-kpi:nth-child(2) {
+    border-right: none;
+  }
+
+  .rp-kpi:nth-child(-n + 2) {
+    border-bottom: 1px solid #e6edf2;
+  }
+
+  .rp-section {
+    padding: 1.25rem;
+  }
+
+  .rp-section-title-group {
+    align-items: flex-start;
+  }
+}

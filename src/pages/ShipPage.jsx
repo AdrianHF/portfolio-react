@@ -61,7 +61,7 @@ function TableauEmbed() {
     const vizElement = container.getElementsByTagName('object')[0];
     if (vizElement) {
       vizElement.style.width = '100%';
-      vizElement.style.height = `${Math.max(container.offsetWidth * 0.75, 520)}px`;
+      vizElement.style.height = `${Math.max(container.offsetWidth * 0.75, 650)}px`;
     }
 
     const script = document.createElement('script');

@@ -1,3 +1,13 @@
+/*
+ * @file ShipPage.css
+ * @description Estilos CSS para la vista ShipPage con temática editorial y naval.
+ *
+ * Funcionalidades Clave:
+ * - Estilos de layout principal y contenedor de secciones navales
+ * - Componentes de tarjetas, tablas de datasets con soporte scroll y pestañas interactivas
+ * - Bloques de código con sintaxis diferenciada y métricas KPI de instrumentación
+ */
+
 .ship-page {
   width: 100%;
   height: 100vh;
@@ -9,7 +19,7 @@
 }
 
 .ship-content {
-  max-width: 960px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 5.5rem 2rem 4rem;
   display: flex;

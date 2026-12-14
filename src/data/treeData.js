@@ -94,7 +94,7 @@ export const TREE_NODES = [
   cx: '44%',
   cy: '56%',
   type: 'maps',
-  to: '/maps',
+  to: '/reestructuras',
   external: false,
   status: 'active',
   step: '12',
