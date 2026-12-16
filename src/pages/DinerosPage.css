@@ -1,0 +1,521 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap");
+
+/*
+@file DinerosPage.css
+@description Estilos de la página de Dineros con estética de libro contable (papel verde, renglones y tinta)
+
+Funcionalidades Clave:
+- Libro contable de ejemplo con margen rojo, renglones y saldos en tinta roja cuando hay adeudo
+- Diagrama de arquitectura Netlify + Supabase que pasa de horizontal a vertical en móvil
+- Lista de pasos con renglones y definiciones separadas por reglas de libro
+*/
+
+.dn-page {
+  --paper: #f2f6f0;
+  --sheet: #fbfdf9;
+  --ink: #17302a;
+  --ink-soft: #3d5a51;
+  --rule: #cde0d4;
+  --blue-ink: #1f4e9c;
+  --red-ink: #b3261e;
+  --tint: #e2ede6;
+
+  width: 100%;
+  height: 100vh;
+  overflow-y: auto;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-weight: 400;
+  box-sizing: border-box;
+}
+
+.dn-page *,
+.dn-page *::before,
+.dn-page *::after {
+  box-sizing: border-box;
+}
+
+.dn-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.dn-content {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 5.5rem 2rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4.5rem;
+}
+
+/* ---------- Hero ---------- */
+.dn-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.dn-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.dn-hero h1 {
+  margin: 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(3.4rem, 8vw, 5.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.dn-lead {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.dn-cta {
+  display: inline-block;
+  padding: 0.8rem 1.4rem;
+  border-radius: 4px;
+  background-color: var(--ink);
+  color: var(--sheet);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.dn-cta:hover {
+  background-color: #264a40;
+}
+
+.dn-cta:focus-visible,
+.dn-page a:focus-visible {
+  outline: 3px solid var(--blue-ink);
+  outline-offset: 3px;
+}
+
+/* ---------- Sample ledger ---------- */
+.dn-ledger {
+  margin: 0;
+  background-color: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 var(--rule);
+  overflow: hidden;
+}
+
+.dn-ledger-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.9rem 1.25rem 0.8rem 3.1rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.dn-ledger-month {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.dn-ledger-note {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.dn-ledger-scroll {
+  overflow-x: auto;
+  /* red margin rule of a classic ledger */
+  background-image: linear-gradient(var(--red-ink), var(--red-ink));
+  background-repeat: no-repeat;
+  background-size: 1px 100%;
+  background-position: 2.6rem 0;
+}
+
+.dn-ledger-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dn-ledger-table th {
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--ink);
+}
+
+.dn-ledger-table td {
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.dn-ledger-table th:first-child,
+.dn-ledger-table td:first-child {
+  padding-left: 3.1rem;
+  white-space: nowrap;
+}
+
+.dn-ledger-table .dn-num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dn-ledger-table th.dn-num:last-child,
+.dn-ledger-table td.dn-num:last-child {
+  padding-right: 1.25rem;
+}
+
+.dn-in {
+  color: var(--blue-ink);
+}
+
+.dn-balance {
+  font-weight: 500;
+}
+
+.dn-owed {
+  color: var(--red-ink);
+}
+
+.dn-row-carry td {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.dn-row-carry td.dn-owed {
+  color: var(--red-ink);
+}
+
+/* One entrance moment: entries are written into the ledger once */
+@media (prefers-reduced-motion: no-preference) {
+  .dn-row {
+    animation: dn-write 0.45s ease-out both;
+    animation-delay: calc(var(--i) * 0.12s + 0.2s);
+  }
+
+  @keyframes dn-write {
+    from {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+  }
+}
+
+/* ---------- Sections ---------- */
+.dn-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dn-section h2 {
+  margin: 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.dn-intro {
+  margin: 0;
+  max-width: 38rem;
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* Definition rows: term in the left column, text in the right, like ledger columns */
+.dn-defs {
+  margin: 0;
+  border-top: 2px solid var(--ink);
+}
+
+.dn-def {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 2rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.dn-def dt {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.dn-def dd {
+  margin: 0;
+  max-width: 40rem;
+  line-height: 1.65;
+  font-weight: 300;
+  color: var(--ink-soft);
+}
+
+/* ---------- Architecture diagram ---------- */
+.dn-arch {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  align-items: stretch;
+}
+
+/* Each slot holds a node and the wire that follows it */
+.dn-arch-slot {
+  display: contents;
+}
+
+.dn-node {
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.25rem 1rem;
+  background-color: var(--sheet);
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+}
+
+.dn-node-featured {
+  background-color: var(--tint);
+  border-width: 2px;
+}
+
+.dn-node h3 {
+  margin: 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.dn-node-role {
+  margin: 0.2rem 0 0.9rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.dn-node ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+
+.dn-node li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+.dn-node li:last-child {
+  border-bottom: none;
+}
+
+/* Place nodes and wires on one row: node, wire, node, wire, node */
+.dn-arch-slot:nth-child(1) .dn-node { grid-column: 1; }
+.dn-arch-slot:nth-child(2) .dn-node { grid-column: 3; }
+.dn-arch-slot:nth-child(3) .dn-node { grid-column: 5; }
+
+.dn-arch {
+  grid-template-columns: 1fr auto 1.2fr auto 1fr;
+}
+
+.dn-wire {
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 9.5rem;
+  padding: 0 0.75rem;
+}
+
+.dn-arch-slot:nth-child(1) .dn-wire { grid-column: 2; }
+.dn-arch-slot:nth-child(2) .dn-wire { grid-column: 4; }
+
+.dn-wire-label {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.dn-wire-line {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 0;
+  border-top: 2px dashed var(--blue-ink);
+}
+
+.dn-wire-line::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -6px;
+  border-style: solid;
+  border-width: 5px 0 5px 8px;
+  border-color: transparent transparent transparent var(--blue-ink);
+}
+
+.dn-wire-both .dn-wire-line::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: -6px;
+  border-style: solid;
+  border-width: 5px 8px 5px 0;
+  border-color: transparent var(--blue-ink) transparent transparent;
+}
+
+/* ---------- Lifecycle steps (a real sequence, so numbered) ---------- */
+.dn-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: dn-step;
+  border-top: 2px solid var(--ink);
+}
+
+.dn-step {
+  counter-increment: dn-step;
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.dn-step::before {
+  content: counter(dn-step);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 500;
+  color: var(--blue-ink);
+  line-height: 1;
+}
+
+.dn-step h3 {
+  margin: 0 0 0.25rem;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.dn-step p {
+  margin: 0;
+  max-width: 42rem;
+  line-height: 1.65;
+  font-weight: 300;
+  color: var(--ink-soft);
+}
+
+/* ---------- Footer ---------- */
+.dn-footer {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .dn-hero {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  /* Architecture: stack nodes vertically with vertical wires */
+  .dn-arch {
+    grid-template-columns: 1fr;
+  }
+
+  .dn-arch-slot {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dn-arch-slot .dn-node,
+  .dn-arch-slot .dn-wire {
+    grid-column: auto !important;
+  }
+
+  .dn-wire {
+    flex-direction: row;
+    justify-content: flex-start;
+    width: auto;
+    gap: 1rem;
+    padding: 0.5rem 0 0.5rem 2rem;
+  }
+
+  .dn-wire-line {
+    order: -1;
+    flex-shrink: 0;
+    width: 0;
+    height: 56px;
+    border-top: 0;
+    border-left: 2px dashed var(--blue-ink);
+  }
+
+  .dn-wire-label {
+    text-align: left;
+  }
+
+  .dn-wire-line::after {
+    right: auto;
+    top: auto;
+    left: -6px;
+    bottom: -1px;
+    border-width: 8px 5px 0 5px;
+    border-color: var(--blue-ink) transparent transparent transparent;
+  }
+
+  .dn-wire-both .dn-wire-line::before {
+    left: -6px;
+    top: -1px;
+    border-width: 0 5px 8px 5px;
+    border-color: transparent transparent var(--blue-ink) transparent;
+  }
+}
+
+@media (max-width: 640px) {
+  .dn-content {
+    padding: 5rem 1rem 3rem;
+    gap: 3.5rem;
+  }
+
+  .dn-def {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  .dn-step {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+  }
+}

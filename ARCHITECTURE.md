@@ -58,6 +58,8 @@ portfolio-react
 │   │   ├── ExcelPage.jsx
 │   │   ├── PythonPage.css
 │   │   ├── PythonPage.jsx
+│   │   ├── ReestructurasPage.css
+│   │   ├── ReestructurasPage.jsx
 │   │   ├── ShipPage.css
 │   │   ├── ShipPage.jsx
 │   │   ├── TableauPage.css
@@ -182,6 +184,40 @@ portfolio-react
  * - Estilos interactivos para el explorador de archivos y elementos activos.
  * - Panel de código con barra de herramientas, controles de copia y scroll personalizado.
  * - Adaptabilidad responsive mediante media queries para dispositivos móviles.
+ */
+```
+
+### `src/pages/ReestructurasPage.css` (CONTEO DE LINEAS DE CODIGO: 345)
+
+```css
+/*
+@file ReestructurasPage.css
+@description Estilos para la página de reestructuras con diseño tipo dashboard y estructura modular
+
+Funcionalidades Clave:
+- Layout principal estructurado con tipografía tipográfica y colores corporativos
+- Componentes visuales responsivos incluyendo KPI strips, flujos y tarjetas de sección
+- Estilos personalizados para elementos de llamada a la acción (CTA) y etiquetas informativas
+ */
+```
+
+### `src/pages/ReestructurasPage.jsx` (CONTEO DE LINEAS DE CODIGO: 183)
+
+```jsx
+/**
+ * @file ReestructurasPage.jsx
+ * @component ReestructurasPage
+ * @description Muestra la página informativa y de aterrizaje para la aplicación de reestructuración de rutas comerciales.
+ *
+ * Funcionalidades Clave:
+ * - Presenta los KPIs y flujo operativo de la plataforma de rutas
+ * - Muestra tarjetas informativas detallando la arquitectura y seguridad client-side
+ * - Proporciona accesos interactivos para descarga de datos de prueba y enlace al despliegue
+ *
+ * @returns {JSX.Element} La estructura de la página de reestructuras
+ *
+ * @public:  ReestructurasPage
+ * @imports: react, ../components/HomeButton, ./ReestructurasPage.css
  */
 ```
 

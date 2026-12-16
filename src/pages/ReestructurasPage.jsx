@@ -1,24 +1,20 @@
 /**
  * @file ReestructurasPage.jsx
  * @component ReestructurasPage
- * @description Executive summary of the Reestructuras App project: what it does, why it is
- * secure (client-side / file-based), how it is deployed (Netlify) and how it is iterated
- * (proprietary development agent harness).
+ * @description Muestra la página informativa y de aterrizaje para la aplicación de reestructuración de rutas comerciales.
  *
- * Key Features:
- * - Hero with eyebrow, Bebas Neue title, "Go to the app" CTA and KPI strip.
- * - Dashed route-style flow strip showing the operational pipeline
- *   (Ingest → Map → Edit → Metrics → Export).
- * - Four numbered section cards matching the site-wide editorial style.
- * - Placeholder links for both the deployed app and the agent harness.
+ * Funcionalidades Clave:
+ * - Presenta los KPIs y flujo operativo de la plataforma de rutas
+ * - Muestra tarjetas informativas detallando la arquitectura y seguridad client-side
+ * - Proporciona accesos interactivos para descarga de datos de prueba y enlace al despliegue
  *
- * @returns {JSX.Element}
+ * @returns {JSX.Element} La estructura de la página de reestructuras
  *
- * @public: ReestructurasPage
- * @imports: react (Fragment), ../components/HomeButton, ./ReestructurasPage.css
+ * @public:  ReestructurasPage
+ * @imports: react, ../components/HomeButton, ./ReestructurasPage.css
  */
 
-import { Fragment } from 'react';
+import { Fragment, useState } from 'react';
 import HomeButton from '../components/HomeButton';
 import './ReestructurasPage.css';
 
@@ -79,6 +75,7 @@ const MODULES = [
 ];
 
 export default function ReestructurasPage() {
+  const [isDownloadBoxOpen, setIsDownloadBoxOpen] = useState(false);
   return (
     <div className="rp-page">
       <HomeButton />
@@ -95,14 +92,31 @@ export default function ReestructurasPage() {
           </p>
 
           <div className="rp-actions">
-            <a
-              className="rp-cta"
-              href="https://reestructuras.netlify.app/" // TODO: replace with the deployed app URL (Netlify)
-               target="_blank"
-rel="noopener noreferrer"
-            >
-              Go to the app →
-            </a>
+            {!isDownloadBoxOpen && (
+              <button
+                type="button"
+                className="rp-cta"
+                onClick={() => setIsDownloadBoxOpen(true)}
+              >
+                Try it
+              </button>
+            )}
+            {isDownloadBoxOpen && (
+              <div className="rp-download-box">
+                <p className="rp-text">You will need to download some data to get the app working as intended</p>
+                <a className="rp-cta" href="#" onClick={(e) => e.preventDefault()}>
+                  Download CSV
+                </a>
+                <a
+                  className="rp-cta"
+                  href="https://reestructuras.netlify.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Go to the app
+                </a>
+              </div>
+            )}
           </div>
 
           {/* Route-style flow strip */}
