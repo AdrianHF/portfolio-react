@@ -1,3 +1,13 @@
+/*
+ * @file DinerosPage.css
+ * @description Estilos de la página de Dineros con estética de libro contable (papel verde, renglones y tinta)
+ *
+ * Funcionalidades Clave:
+ * - Libro contable de ejemplo con margen rojo, renglones y saldos en tinta roja cuando hay adeudo
+ * - Diagrama de arquitectura Netlify + Supabase que pasa de horizontal a vertical en móvil
+ * - Lista de pasos con renglones y definiciones separadas por reglas de libro
+ */
+
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap");
 
 /*
@@ -117,6 +127,14 @@ Funcionalidades Clave:
   border-radius: 6px;
   box-shadow: 0 1px 0 var(--rule);
   overflow: hidden;
+}
+
+.dn-screenshot {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 380px;
+  object-fit: cover;
 }
 
 .dn-ledger-head {

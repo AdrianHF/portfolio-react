@@ -1,15 +1,15 @@
 /**
  * @file DinerosPage.jsx
  * @component DinerosPage
- * @description Muestra la página informativa de la aplicación Dineros, un libro de cuentas familiar desplegado en Netlify con datos en Supabase.
+ * @description Muestra la página de presentación del proyecto Dinero$, detallando su arquitectura, funcionamiento y propósito como libro de contabilidad familiar.
  *
  * Funcionalidades Clave:
- * - Explica qué registra la app (pagos mensuales, aportaciones familiares y saldo)
- * - Muestra un libro contable de ejemplo con saldo acumulado calculado
- * - Detalla la arquitectura Netlify + Supabase con un diagrama y el recorrido de un registro
- * - Abre la app desplegada en una pestaña nueva mediante un botón
+ * - Renderiza la cabecera con el enlace a la aplicación desplegada y captura de pantalla
+ * - Detalla los conceptos financieros gestionados por la app (pagos, contribuciones y balances)
+ * - Explica la arquitectura técnica basada en Netlify, el navegador y Supabase
+ * - Ilustra el ciclo de vida de los datos al guardar transacciones
  *
- * @returns {JSX.Element} La estructura de la página de Dineros
+ * @returns {JSX.Element} La página completa de presentación de Dinero$
  *
  * @public:  DinerosPage
  * @imports: ../components/HomeButton, ./DinerosPage.css
@@ -20,28 +20,6 @@ import './DinerosPage.css';
 
 // TODO: reemplazar con el link real de la app desplegada
 const DINEROS_URL = 'https://dineross.netlify.app/';
-
-/* ---------- Sample ledger (illustrative data, not real) ---------- */
-const OPENING_BALANCE = -1500;
-
-const ENTRIES = [
-  { date: 'Nov 03', concept: 'Family contribution', income: 8000 },
-  { date: 'Nov 05', concept: 'Loan installment',    expense: 5200 },
-  { date: 'Nov 12', concept: 'Supplier payment',    expense: 2400 },
-  { date: 'Nov 15', concept: 'Family contribution', income: 3000 },
-  { date: 'Nov 20', concept: 'Equipment payment',   expense: 4100 },
-];
-
-let running = OPENING_BALANCE;
-const ROWS = ENTRIES.map((entry) => {
-  running += (entry.income || 0) - (entry.expense || 0);
-  return { ...entry, balance: running };
-});
-
-const formatAmount = (n) =>
-  n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-const formatBalance = (n) => (n < 0 ? `−$${formatAmount(Math.abs(n))}` : `$${formatAmount(n)}`);
 
 /* ---------- Content ---------- */
 const TRACKS = [
@@ -144,7 +122,7 @@ export default function DinerosPage() {
         {/* Hero */}
         <header className="dn-hero">
           <div className="dn-hero-copy">
-            <h1>Dineros</h1>
+            <h1>Dinero$</h1>
             <p className="dn-lead">
               A private ledger for my family’s finances. We are starting a long-term family
               business and carry some loans together, so every payment, and every peso the
@@ -161,46 +139,11 @@ export default function DinerosPage() {
           </div>
 
           <figure className="dn-ledger">
-            <div className="dn-ledger-head">
-              <span className="dn-ledger-month">November</span>
-              <span className="dn-ledger-note">Sample data</span>
-            </div>
-            <div className="dn-ledger-scroll">
-              <table className="dn-ledger-table">
-                <caption className="dn-sr-only">Sample ledger for one month</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Date</th>
-                    <th scope="col">Concept</th>
-                    <th scope="col" className="dn-num">In</th>
-                    <th scope="col" className="dn-num">Out</th>
-                    <th scope="col" className="dn-num">Balance</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="dn-row dn-row-carry" style={{ '--i': 0 }}>
-                    <td></td>
-                    <td>Balance carried over from October</td>
-                    <td className="dn-num"></td>
-                    <td className="dn-num"></td>
-                    <td className={`dn-num ${OPENING_BALANCE < 0 ? 'dn-owed' : ''}`}>
-                      {formatBalance(OPENING_BALANCE)}
-                    </td>
-                  </tr>
-                  {ROWS.map((r, i) => (
-                    <tr className="dn-row" key={r.date + r.concept} style={{ '--i': i + 1 }}>
-                      <td>{r.date}</td>
-                      <td>{r.concept}</td>
-                      <td className="dn-num dn-in">{r.income ? formatAmount(r.income) : ''}</td>
-                      <td className="dn-num">{r.expense ? formatAmount(r.expense) : ''}</td>
-                      <td className={`dn-num dn-balance ${r.balance < 0 ? 'dn-owed' : ''}`}>
-                        {formatBalance(r.balance)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <img
+              src="/images/DinerosAppSS.png"
+              alt="Dinero$ app screenshot"
+              className="dn-screenshot"
+            />
           </figure>
         </header>
 

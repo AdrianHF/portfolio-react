@@ -108,7 +108,7 @@ export const TREE_NODES = [
   cx: '40%',
   cy: '44%',
   type: 'ai',
-  to: '/ai',
+  to: '/agentes',
   external: false,
   status: 'active',
   step: '13',

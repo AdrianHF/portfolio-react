@@ -4,6 +4,8 @@
 ```
 portfolio-react
 ├── public
+│   ├── images
+│   │   └── DinerosAppSS.png
 │   ├── pdfs
 │   └── svgIcons
 │       ├── aws.svg
@@ -50,10 +52,14 @@ portfolio-react
 │   │   ├── titanicData.js
 │   │   └── treeData.js
 │   ├── pages
+│   │   ├── AgentesPage.css
+│   │   ├── AgentesPage.jsx
 │   │   ├── AwsPage.css
 │   │   ├── AwsPage.jsx
 │   │   ├── CvPage.css
 │   │   ├── CvPage.jsx
+│   │   ├── DinerosPage.css
+│   │   ├── DinerosPage.jsx
 │   │   ├── ExcelPage.css
 │   │   ├── ExcelPage.jsx
 │   │   ├── PythonPage.css
@@ -134,6 +140,42 @@ portfolio-react
  */
 ```
 
+### `src/pages/AgentesPage.css` (CONTEO DE LINEAS DE CODIGO: 578)
+
+```css
+/*
+ * @file AgentesPage.css
+ * @description Estilos y diseño responsivo para la página de presentación de BASE-AGENTES.
+ *
+ * Funcionalidades Clave:
+ * - Reutiliza la paleta crema y las tipografías Oswald y Bebas Neue de la página de AWS
+ * - Estiliza el diagrama interactivo del pipeline y sus conectores horizontales y verticales
+ * - Da formato a la tarjeta de detalle, los módulos involucrados y las cifras clave
+ * - Define las listas de guardas y las tarjetas de herramientas, con adaptación a móvil
+ */
+```
+
+### `src/pages/AgentesPage.jsx` (CONTEO DE LINEAS DE CODIGO: 382)
+
+```jsx
+/**
+ * @file AgentesPage.jsx
+ * @component AgentesPage
+ * @description Página de presentación de BASE-AGENTES, una plantilla de agentes en LangGraph que modifica proyectos de software con aprobación humana.
+ *
+ * Funcionalidades Clave:
+ * - Presenta el proyecto y sus cifras clave (roles de LLM, proveedores, puerta de aprobación, pruebas)
+ * - Diagrama interactivo del pipeline: contexto, planner, aprobación, coder, documentador y QA
+ * - Tarjeta de detalle por etapa con descripción, puntos clave y módulos involucrados
+ * - Explica las guardas deterministas del coder y las herramientas que rodean al grafo
+ *
+ * @returns {JSX.Element} La estructura de la página de BASE-AGENTES
+ *
+ * @public:  AgentesPage
+ * @imports: react, ../components/HomeButton, ./AgentesPage.css
+ */
+```
+
 ### `src/pages/AwsPage.css` (CONTEO DE LINEAS DE CODIGO: 304)
 
 ```css
@@ -168,6 +210,41 @@ portfolio-react
  *
  * @public:  AwsPage
  * @imports: react, ../components/HomeButton, ./AwsPage.css
+ */
+```
+
+### `src/pages/DinerosPage.css` (CONTEO DE LINEAS DE CODIGO: 539)
+
+```css
+/*
+ * @file DinerosPage.css
+ * @description Estilos de la página de Dineros con estética de libro contable (papel verde, renglones y tinta)
+ *
+ * Funcionalidades Clave:
+ * - Libro contable de ejemplo con margen rojo, renglones y saldos en tinta roja cuando hay adeudo
+ * - Diagrama de arquitectura Netlify + Supabase que pasa de horizontal a vertical en móvil
+ * - Lista de pasos con renglones y definiciones separadas por reglas de libro
+ */
+```
+
+### `src/pages/DinerosPage.jsx` (CONTEO DE LINEAS DE CODIGO: 235)
+
+```jsx
+/**
+ * @file DinerosPage.jsx
+ * @component DinerosPage
+ * @description Muestra la página de presentación del proyecto Dinero$, detallando su arquitectura, funcionamiento y propósito como libro de contabilidad familiar.
+ *
+ * Funcionalidades Clave:
+ * - Renderiza la cabecera con el enlace a la aplicación desplegada y captura de pantalla
+ * - Detalla los conceptos financieros gestionados por la app (pagos, contribuciones y balances)
+ * - Explica la arquitectura técnica basada en Netlify, el navegador y Supabase
+ * - Ilustra el ciclo de vida de los datos al guardar transacciones
+ *
+ * @returns {JSX.Element} La página completa de presentación de Dinero$
+ *
+ * @public:  DinerosPage
+ * @imports: ../components/HomeButton, ./DinerosPage.css
  */
 ```
 
