@@ -1,332 +1,185 @@
+/*
+ * @file CvPage.css
+ * @component CvPage
+ * @description Estilos y diseño responsivo para la página del currículum vitae con tipografía editorial.
+ *
+ * Funcionalidades Clave:
+ * - Diseño de dos columnas con índice lateral flotante y sección de contenido principal
+ * - Adaptación responsiva con barra de navegación inferior en dispositivos móviles
+ * - Tipografía institucional con fuentes Playfair Display y Source Sans 3
+ * - Componentes estilizados para experiencia laboral, estadísticas y áreas de enfoque
+ *
+ * @returns {void} Hoja de estilos CSS
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap");
+
 .cv-page {
+  --bg: #ffffff;
+  --ink: #1a1a1a;
+  --ink-soft: #555555;
+  --rule: #dcdcdc;
+  --accent: #333333;
+
   width: 100%;
-  min-height: 100vh;
+  height: 100vh;
   overflow-y: auto;
-  background-color: #fcf8ee;
-  background-image: radial-gradient(#d6cbb8 1px, transparent 1px);
-  background-size: 26px 26px;
-  color: #0a0908;
-  font-family: "Oswald", sans-serif;
-  box-sizing: border-box;
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  line-height: 1.5;
 }
 
-.cv-dashboard {
-  max-width: 1120px;
+.cv-page *, .cv-page *::before, .cv-page *::after { box-sizing: border-box; }
+.cv-page h1, .cv-page h2, .cv-page p, .cv-page dl, .cv-page dd { margin: 0; }
+.cv-page a { color: inherit; text-decoration: none; transition: color 0.2s, background-color 0.2s; }
+.cv-page a:hover { color: var(--accent); }
+.cv-page a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* --- Encabezado --- */
+.cv-header {
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 5.25rem 2rem 4rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+  padding: 6.5rem 1.5rem 2rem;
+  border-bottom: 1px solid var(--rule);
 }
 
-/* --- Header del Dashboard --- */
-.cv-dash-header {
+.cv-header h1 {
+  max-width: 22ch;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.cv-page .cv-subtitle { margin: 0.5rem 0 1rem; font-family: "Playfair Display", Georgia, serif; font-size: 1.15rem; font-weight: 400; font-style: italic; color: var(--ink-soft); }
+
+.cv-contact {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
   flex-wrap: wrap;
-  padding-bottom: 1rem;
-  border-bottom: 2px solid #0a0908;
-}
-
-.cv-eyebrow {
+  gap: 0.5rem 2rem;
   margin: 0;
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
-  color: #5e503f;
-  font-weight: 500;
-}
-
-.cv-dash-title h1 {
-  margin: 0.15rem 0 0;
-  font-family: "Bebas Neue", sans-serif;
-  font-size: 3.1rem;
-  line-height: 0.95;
-  letter-spacing: 0.04em;
-  font-weight: 400;
-  color: #0a0908;
-}
-
-.cv-download-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.55rem 1.2rem;
-  border: 1px solid #0a0908;
-  border-radius: 4px;
-  background-color: #0a0908;
-  color: #fcf8ee;
-  text-decoration: none;
-  font-size: 0.82rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  transition: background-color 0.16s ease, color 0.16s ease;
-}
-
-.cv-download-btn:hover {
-  background-color: #f1e3ba;
-  color: #0a0908;
-}
-
-/* --- Fila de KPIs --- */
-.cv-kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.9rem;
-}
-
-.cv-kpi-card {
-  background-color: #ffffff;
-  border: 1px solid #d6cbb8;
-  border-top: 2px solid #0a0908;
-  border-radius: 4px;
-  padding: 0.9rem 1.1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.cv-kpi-label {
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
-  color: #8c7a62;
-  font-weight: 500;
-}
-
-.cv-kpi-value {
-  font-family: "Bebas Neue", sans-serif;
-  font-size: 1.85rem;
-  line-height: 1.05;
-  letter-spacing: 0.04em;
-  font-weight: 400;
-  color: #0a0908;
-}
-
-.cv-kpi-sub {
-  font-size: 0.78rem;
-  font-weight: 300;
-  color: #5e503f;
-}
-
-/* --- Grid principal de 2 columnas --- */
-.cv-main-grid {
-  display: grid;
-  grid-template-columns: 310px 1fr;
-  gap: 1rem;
-  align-items: start;
-}
-
-.cv-sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-/* --- Paneles estilo Tableau --- */
-.cv-panel {
-  background-color: #ffffff;
-  border: 1px solid #d6cbb8;
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.cv-panel-header {
-  padding: 0.65rem 1rem;
-  background-color: #f7f2e6;
-  border-bottom: 1px solid #d6cbb8;
-  display: flex;
-  align-items: center;
-}
-
-.cv-panel-header--spread {
-  justify-content: space-between;
-}
-
-.cv-panel-header h2 {
-  margin: 0;
-  font-size: 0.76rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  color: #0a0908;
-}
-
-.cv-record-count {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.7rem;
-  color: #5e503f;
-  letter-spacing: 0.08em;
-}
-
-/* --- Contacto (Sidebar) --- */
-.cv-contact-list {
+  padding: 0;
   list-style: none;
-  margin: 0;
-  padding: 0.35rem 1rem;
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
 }
 
-.cv-contact-row {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid #eae0d5;
-}
+.cv-contact span { display: block; font-size: 0.78rem; color: var(--ink-soft); }
+.cv-contact-icon { width: 0.85rem; height: 0.85rem; margin-right: 0.35rem; vertical-align: middle; }
 
-.cv-contact-row:last-child {
-  border-bottom: none;
-}
-
-.cv-contact-key {
-  font-size: 0.65rem;
-  letter-spacing: 0.18em;
-  color: #8c7a62;
-}
-
-.cv-contact-row a {
-  font-size: 0.9rem;
-  font-weight: 400;
-  color: #0a0908;
-  text-decoration: none;
-  word-break: break-all;
-  transition: color 0.15s ease;
-}
-
-.cv-contact-row a:hover {
-  color: #5e503f;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-/* --- Barras horizontales (Focus Areas) --- */
-.cv-bars-list {
-  padding: 0.9rem 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.cv-bar-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.cv-bar-label-row {
-  font-size: 0.82rem;
-  font-weight: 400;
-  color: #1f2421;
-}
-
-.cv-bar-track {
-  width: 100%;
-  height: 7px;
-  background-color: #f1e9d8;
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.cv-bar-fill {
-  height: 100%;
-  background-color: #0a0908;
-}
-
-/* --- Tabla tipo Worksheet (Derecha) --- */
-.cv-table {
-  display: flex;
-  flex-direction: column;
-}
-
-.cv-table-head {
-  display: grid;
-  grid-template-columns: 40px 108px 1fr;
-  gap: 0.75rem;
-  padding: 0.55rem 1rem;
-  border-bottom: 1px solid #d6cbb8;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  color: #8c7a62;
-}
-
-.cv-table-row {
-  display: grid;
-  grid-template-columns: 40px 108px 1fr;
-  gap: 0.75rem;
-  align-items: baseline;
-  padding: 0.9rem 1rem;
-  border-bottom: 1px solid #eae0d5;
-  transition: background-color 0.14s ease;
-}
-
-.cv-table-row:last-child {
-  border-bottom: none;
-}
-
-.cv-table-row:hover {
-  background-color: #fcf8ee;
-}
-
-.cv-cell-id {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.78rem;
-  color: #8c7a62;
-}
-
-.cv-tag-pill {
+.cv-page .cv-download {
   display: inline-block;
-  padding: 0.15rem 0.45rem;
-  border: 1px solid #d6cbb8;
-  border-radius: 3px;
-  background-color: #f7f2e6;
-  font-size: 0.66rem;
-  letter-spacing: 0.14em;
-  color: #5e503f;
-  font-weight: 500;
+  margin-top: 1.25rem;
+  padding: 0.5rem 1.2rem;
+  border-radius: 4px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
-.cv-cell-text {
-  margin: 0;
-  font-size: 0.96rem;
-  font-weight: 300;
-  line-height: 1.55;
-  color: #1f2421;
+.cv-page .cv-download:hover { background: var(--accent); color: #fff; }
+
+/* --- Índice y cuerpo --- */
+.cv-layout {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 2.5rem;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
 }
+
+.cv-toc { position: sticky; top: 6.5rem; align-self: start; font-size: 0.88rem; }
+.cv-toc ol { margin: 0; padding: 0; list-style: none; }
+
+.cv-page .cv-toc a {
+  display: block;
+  padding: 0.55rem 0 0.55rem 1rem;
+  border-left: 2px solid var(--rule);
+  color: var(--ink-soft);
+  transition: color 0.25s, border-color 0.25s;
+}
+
+.cv-page .cv-toc a:hover { color: var(--ink); }
+.cv-page .cv-toc a[aria-current] { border-color: var(--accent); color: var(--ink); font-weight: 700; }
+
+.cv-body { display: flex; flex-direction: column; gap: 3rem; }
+.cv-section { scroll-margin-top: 6.5rem; }
+
+.cv-section h2 {
+  margin-bottom: 1rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.cv-summary-text {
+  margin-bottom: 1.5rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* --- Resumen --- */
+.cv-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.cv-stat dd span { display: block; margin-top: 0.15rem; }
+.cv-stat { border-top: 1px solid var(--rule); padding-top: 0.6rem; }
+.cv-stat dt, .cv-stat dd span { font-size: 0.8rem; color: var(--ink-soft); }
+.cv-stat dd strong { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em; }
+
+/* --- Experiencia --- */
+.cv-row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 1.2rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.cv-row dt { font-size: 0.85rem; font-weight: 600; color: var(--ink); text-transform: uppercase; letter-spacing: 0.03em; }
+.cv-company-block { margin-left: 1.2rem; margin-top: 1rem; display: flex; flex-direction: column; gap: 1rem; }
+.cv-company-header { font-family: "Playfair Display", Georgia, serif; font-size: 1.1rem; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; margin-bottom: 0.05rem; }
+.cv-company-role { font-size: 0.95rem; font-weight: 300; color: var(--ink-soft); margin-top: -0.1rem; margin-bottom: 0.4rem; }
+.cv-company-subtitle { margin-top: -0.1rem; margin-bottom: 0.8rem; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); letter-spacing: 0.02em; }
+.cv-row dd { font-size: 0.9rem; color: var(--ink-soft); }
+
+/* --- Áreas de enfoque --- */
+.cv-focus { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.cv-focus li { padding: 0.5rem 1.1rem; border: 1px solid var(--rule); border-radius: 999px; background: #fff; font-size: 0.9rem; }
 
 /* --- Responsivo --- */
-@media (max-width: 960px) {
-  .cv-kpi-grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 800px) {
+  .cv-header { padding: 9.5rem 1.25rem 2.5rem; }
+  .cv-layout { grid-template-columns: minmax(0, 1fr); padding: 2.5rem 1.25rem 7rem; }
+
+  /* Índice como barra inferior para no chocar con HomeButton */
+  .cv-toc {
+    position: fixed;
+    inset: auto 0 0 0;
+    top: auto;
+    z-index: 5;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--bg);
+    border-top: 1px solid var(--rule);
+    font-size: 0.8rem;
   }
 
-  .cv-main-grid {
-    grid-template-columns: 1fr;
-  }
+  .cv-toc ol { display: flex; }
+  .cv-toc li { flex: 1; }
+  .cv-page .cv-toc a { height: 100%; padding: 0.7rem 0.4rem; text-align: center; border-left: 0; border-top: 2px solid transparent; }
+  .cv-row { grid-template-columns: 1fr; gap: 0.3rem; }
 }
 
-@media (max-width: 600px) {
-  .cv-dashboard {
-    padding: 5.25rem 1rem 3rem;
-  }
+@media (max-width: 500px) {
+  .cv-stats { grid-template-columns: 1fr; }
+}
 
-  .cv-dash-title h1 {
-    font-size: 2.3rem;
-  }
-
-  .cv-kpi-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .cv-table-head {
-    display: none;
-  }
-
-  .cv-table-row {
-    grid-template-columns: 1fr;
-    gap: 0.35rem;
-  }
-
-  .cv-cell-id {
-    display: none;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .cv-page { scroll-behavior: auto; }
 }

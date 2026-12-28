@@ -113,6 +113,19 @@ const DECISIONS = [
   },
 ];
 
+const SECTIONS = [
+  { id: 'dn-tracks', label: 'What it keeps track of' },
+  { id: 'dn-arch', label: 'How it works' },
+  { id: 'dn-flow', label: 'Saving a payment' },
+  { id: 'dn-why', label: 'Why this setup' },
+];
+
+// Desplaza sin cambiar la URL, para no interferir con el router
+function goToSection(event, id) {
+  event.preventDefault();
+  document.getElementById(id)?.scrollIntoView();
+}
+
 export default function DinerosPage() {
   return (
     <div className="dn-page">
@@ -138,17 +151,34 @@ export default function DinerosPage() {
             </a>
           </div>
 
-          <figure className="dn-ledger">
-            <img
-              src="/images/DinerosAppSS.png"
-              alt="Dinero$ app screenshot"
-              className="dn-screenshot"
-            />
-          </figure>
         </header>
 
+        <div className="dn-layout">
+          <nav className="dn-toc" aria-label="Contents">
+            <p className="dn-toc-title">Contents</p>
+            <ol>
+              {SECTIONS.map((section) => (
+                <li key={section.id}>
+                  <a href={`#${section.id}`} onClick={(e) => goToSection(e, section.id)}>
+                    {section.label}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+
+          <div className="dn-body">
+            <figure className="dn-figure">
+              <img
+                src="/images/DinerosAppSS.png"
+                alt="Dinero$ app screenshot"
+                className="dn-screenshot"
+              />
+              <figcaption>Figure 1. The Dinero$ app.</figcaption>
+            </figure>
+
         {/* What it tracks */}
-        <section className="dn-section" aria-labelledby="dn-tracks-title">
+        <section id="dn-tracks" className="dn-section" aria-labelledby="dn-tracks-title">
           <h2 id="dn-tracks-title">What it keeps track of</h2>
           <dl className="dn-defs">
             {TRACKS.map((t) => (
@@ -161,7 +191,7 @@ export default function DinerosPage() {
         </section>
 
         {/* Architecture */}
-        <section className="dn-section" aria-labelledby="dn-arch-title">
+        <section id="dn-arch" className="dn-section" aria-labelledby="dn-arch-title">
           <h2 id="dn-arch-title">How it works: Netlify and Supabase</h2>
           <p className="dn-intro">
             Dineros has no server of its own. Netlify delivers the app, the browser does the
@@ -199,7 +229,7 @@ export default function DinerosPage() {
         </section>
 
         {/* Life of an entry */}
-        <section className="dn-section" aria-labelledby="dn-flow-title">
+        <section id="dn-flow" className="dn-section" aria-labelledby="dn-flow-title">
           <h2 id="dn-flow-title">What happens when I save a payment</h2>
           <ol className="dn-steps">
             {LIFECYCLE.map((s) => (
@@ -214,7 +244,7 @@ export default function DinerosPage() {
         </section>
 
         {/* Why this setup */}
-        <section className="dn-section" aria-labelledby="dn-why-title">
+        <section id="dn-why" className="dn-section" aria-labelledby="dn-why-title">
           <h2 id="dn-why-title">Why this setup</h2>
           <dl className="dn-defs">
             {DECISIONS.map((d) => (
@@ -225,6 +255,9 @@ export default function DinerosPage() {
             ))}
           </dl>
         </section>
+
+          </div>
+        </div>
 
         <footer className="dn-footer">
           Built with React, Supabase and Netlify.

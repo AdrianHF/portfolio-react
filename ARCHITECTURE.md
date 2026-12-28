@@ -7,6 +7,7 @@ portfolio-react
 │   ├── images
 │   │   └── DinerosAppSS.png
 │   ├── pdfs
+│   │   └── Felix_Hernandez_CV.pdf
 │   └── svgIcons
 │       ├── aws.svg
 │       ├── banana.svg
@@ -17,6 +18,7 @@ portfolio-react
 │       ├── expand.svg
 │       ├── f.svg
 │       ├── github.svg
+│       ├── gmail.svg
 │       ├── kaggle.svg
 │       ├── kmsIcon.svg
 │       ├── linkedin.svg
@@ -24,6 +26,7 @@ portfolio-react
 │       ├── numberOne.svg
 │       ├── person.svg
 │       ├── phone.svg
+│       ├── portfolio.svg
 │       ├── powerbi.svg
 │       ├── python.svg
 │       ├── react-seeklogo.svg
@@ -86,6 +89,22 @@ portfolio-react
 ```
 
 ## Módulos
+
+### `src/components/AboutBox.css` (CONTEO DE LINEAS DE CODIGO: 144)
+
+```css
+/*
+ * @file AboutBox.css
+ * @description Estilos y animaciones para el componente AboutBox de información personal y biografía.
+ *
+ * Funcionalidades Clave:
+ * - Posicionamiento fijo responsivo en la esquina superior de la interfaz.
+ * - Estilos tipográficos personalizados utilizando fuentes Oswald y Bebas Neue.
+ * - Transiciones de opacidad y estados atenuados para la tarjeta de presentación.
+ * - Diseño del botón colapsable/desplegable con líneas divisorias interactivas.
+ * - Animación de entrada suave (fade-in) para la sección de biografía.
+ */
+```
 
 ### `src/components/TreeGraph.css` (CONTEO DE LINEAS DE CODIGO: 244)
 
@@ -213,21 +232,59 @@ portfolio-react
  */
 ```
 
-### `src/pages/DinerosPage.css` (CONTEO DE LINEAS DE CODIGO: 539)
+### `src/pages/CvPage.css` (CONTEO DE LINEAS DE CODIGO: 185)
+
+```css
+/*
+ * @file CvPage.css
+ * @component CvPage
+ * @description Estilos y diseño responsivo para la página del currículum vitae con tipografía editorial.
+ *
+ * Funcionalidades Clave:
+ * - Diseño de dos columnas con índice lateral flotante y sección de contenido principal
+ * - Adaptación responsiva con barra de navegación inferior en dispositivos móviles
+ * - Tipografía institucional con fuentes Playfair Display y Source Sans 3
+ * - Componentes estilizados para experiencia laboral, estadísticas y áreas de enfoque
+ *
+ * @returns {void} Hoja de estilos CSS
+ */
+```
+
+### `src/pages/CvPage.jsx` (CONTEO DE LINEAS DE CODIGO: 244)
+
+```jsx
+/**
+ * @file CvPage.jsx
+ * @component CvPage
+ * @description Muestra el curriculum vitae interactivo del perfil profesional con enfoque en datos e IA.
+ *
+ * Funcionalidades Clave:
+ * - Visualización de datos de perfil, experiencia laboral, métricas KPI e información de contacto
+ * - Navegación interna dinámica con indicador de sección activa mediante hook personalizado
+ * - Funcionalidad de descarga del CV en formato PDF
+ *
+ * @returns {JSX.Element} La página completa del currículum vitae con diseño responsivo
+ *
+ * @public:  CvPage
+ * @imports: react, ../components/HomeButton, ./CvPage.css
+ */
+```
+
+### `src/pages/DinerosPage.css` (CONTEO DE LINEAS DE CODIGO: 171)
 
 ```css
 /*
  * @file DinerosPage.css
- * @description Estilos de la página de Dineros con estética de libro contable (papel verde, renglones y tinta)
+ * @description Estilos de la página de Dineros: documento formal con navegación web
  *
  * Funcionalidades Clave:
- * - Libro contable de ejemplo con margen rojo, renglones y saldos en tinta roja cuando hay adeudo
- * - Diagrama de arquitectura Netlify + Supabase que pasa de horizontal a vertical en móvil
- * - Lista de pasos con renglones y definiciones separadas por reglas de libro
+ * - Encabezado a todo el ancho e índice lateral fijo
+ * - Secciones numeradas, tipografía serif y reglas finas
+ * - Diagrama de arquitectura vertical y diseño adaptable a móvil
  */
 ```
 
-### `src/pages/DinerosPage.jsx` (CONTEO DE LINEAS DE CODIGO: 235)
+### `src/pages/DinerosPage.jsx` (CONTEO DE LINEAS DE CODIGO: 268)
 
 ```jsx
 /**
