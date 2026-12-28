@@ -31,11 +31,11 @@ jobs:
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::442027455640:role/deploy-s3-cloudfront-github
+          role-to-assume: arn:aws:iam::redacted:role/deploy-s3-cloudfront-github
           aws-region: us-east-1
 
       - name: Sync to S3
         run: aws s3 sync dist/ s3://felixhh --delete
 
       - name: Invalidate CloudFront
-        run: aws cloudfront create-invalidation --distribution-id E26GVCT2NMWK2V --paths "/*"
+        run: aws cloudfront create-invalidation --distribution-id redacted --paths "/*"
